@@ -1,1 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>African Market</title>
 
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f4f8f4;
+color:#10391f;
+}
+
+header{
+background:white;
+padding:15px;
+}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+}
+
+.brand{
+font-size:23px;
+font-weight:bold;
+color:#087b20;
+}
+
+select{
+padding:10px;
+border:1px solid #ddd;
+border-radius:8px;
+background:white;
+}
+
+.logo-area{
+background:white;
+text-align:center;
+}
+
+.logo-area img{
+width:100%;
+max-width:400px;
+display:block;
+margin:auto;
+}
+
+.hero{
+background:linear-gradient(135deg,#064517,#079b26);
+color:white;
+text-align:center;
+padding:35px 18px;
+}
+
+h1{
+font-size:30px;
+}
+
+.hero p{
+line-height:1.6;
+}
+
+.search{
+display:flex;
+background:white;
+border-radius:12px;
+padding:5px;
+margin-top:20px;
+}
+
+.search input{
+width:100%;
+min-width:0;
+border:none;
+outline:none;
+padding:12px;
+font-size:15px;
+}
+
+button{
+background:#ffc400;
+color:#123719;
+border:none;
+padding:12px;
+border-radius:8px;
+font-weight:bold;
+cursor:pointer;
+}
+
+main{
+padding:20px 15px;
+max-width:1100px;
+margin:auto;
+}
+
+.categories{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.item{
+background:white;
+padding:22px 10px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 3px 12px #0001;
+font-weight:bold;
+cursor:pointer;
+}
+
+.item span{
+display:block;
+font-size:38px;
+margin-bottom:10px;
+}
+
+.sell{
+background:#fff0b8;
+padding:25px;
+border-radius:18px;
+text-align:center;
+margin-top:25px;
+}
+
+.sell button{
+background:#087b20;
+color:white;
+}
+
+#result{
+text-align:center;
+padding:15px;
+}
+
+footer{
+background:#063c17;
+color:white;
+padding:25px;
+text-align:center;
+margin-top:25px;
+}
+
+@media(min-width:700px){
+.categories{
+grid-template-columns:repeat(4,1fr);
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="top">
+
+<div class="brand">
+🌍 African Market
+</div>
+
+<select id="language" onchange="changeLanguage()">
+<option value="en">English</option>
+<option value="rw">Kinyarwanda</option>
+<option value="fr">Français</option>
+<option value="sw">Kiswahili</option>
+</select>
+
+</div>
+</header>
+
+<div class="logo-area">
+
+<img src="logo.png"
+alt="African Market"
+onerror="this.style.display='none'">
+
+</div>
+
+<section class="hero">
+
+<h1 id="heading">
+Africa's marketplace for everyone
+</h1>
+
+<p id="subtitle">
+Connecting people with opportunities across Africa.
+</p>
+
+<div class="search">
+
+<input
+id="search"
+placeholder="What are you looking for?">
+
+<button
+id="searchBtn"
+onclick="searchMarket()">
+Search
+</button>
+
+</div>
+
+</section>
+
+<main>
+
+<h2 id="categoryTitle">
+Explore categories
+</h2>
+
+<div class="categories">
+
+<div class="item" onclick="openCategory('Cars')">
+<span>🚘</span>Cars
+</div>
+
+<div class="item" onclick="openCategory('Business')">
+<span>🛒</span>Business
+</div>
+
+<div class="item" onclick="openCategory('Property')">
+<span>🏠</span>Property
+</div>
+
+<div class="item" onclick="openCategory('Jobs')">
+<span>💼</span>Jobs
+</div>
+
+<div class="item" onclick="openCategory('Workers')">
+<span>👷</span>Workers
+</div>
+
+<div class="item" onclick="openCategory('Agriculture')">
+<span>🌱</span>Agriculture
+</div>
+
+<div class="item" onclick="openCategory('Services')">
+<span>🤝</span>Services
+</div>
+
+<div class="item" onclick="openCategory('Shops')">
+<span>🏪</span>Shops
+</div>
+
+<div class="item" onclick="openCategory('Electronics')">
+<span>📱</span>Electronics
+</div>
+
+<div class="item" onclick="openCategory('Safety')">
+<span>🛡️</span>Safety
+</div>
+
+</div>
+
+<p id="result"></p>
+
+<section class="sell">
+
+<h2 id="sellTitle">
+Grow your business with us
+</h2>
+
+<p id="sellText">
+Post your products for free and reach more customers.
+</p>
+
+<button id="sellBtn" onclick="openCategory('Sell')">
+Start selling
+</button>
+
+</section>
+
+</main>
+
+<footer>
+
+<strong>African Market</strong>
+
+<p id="footerText">
+Connecting people and opportunities
+</p>
+
+<p>© African Market 2026</p>
+
+</footer>
+
+<script>
+
+const translations={
+
+en:[
+"Africa's marketplace for everyone",
+"Connecting people with opportunities across Africa.",
+"What are you looking for?",
+"Search",
+"Explore categories",
+"Grow your business with us",
+"Post your products for free and reach more customers.",
+"Start selling",
+"Connecting people and opportunities"
+],
+
+rw:[
+"Isoko rya Afurika kuri bose",
+"Guhuza abantu n'amahirwe muri Afurika.",
+"Urashaka iki?",
+"Shakisha",
+"Reba ibyiciro",
+"Teza imbere ubucuruzi bwawe",
+"Shyiraho ibicuruzwa ku buntu ugere ku bakiriya benshi.",
+"Tangira kugurisha",
+"Guhuza abantu n'amahirwe"
+],
+
+fr:[
+"Le marché africain pour tous",
+"Connecter les personnes aux opportunités en Afrique.",
+"Que recherchez-vous ?",
+"Rechercher",
+"Explorer les catégories",
+"Développez votre entreprise",
+"Publiez vos produits gratuitement.",
+"Commencer à vendre",
+"Connecter les personnes et les opportunités"
+],
+
+sw:[
+"Soko la Afrika kwa wote",
+"Kuunganisha watu na fursa barani Afrika.",
+"Unatafuta nini?",
+"Tafuta",
+"Vinjari makundi",
+"Kuza biashara yako nasi",
+"Tangaza bidhaa zako bure.",
+"Anza kuuza",
+"Kuunganisha watu na fursa"
+]
+
+};
+
+function changeLanguage(){
+
+let t=translations[
+document.getElementById("language").value
+];
+
+document.getElementById("heading").textContent=t[0];
+document.getElementById("subtitle").textContent=t[1];
+document.getElementById("search").placeholder=t[2];
+document.getElementById("searchBtn").textContent=t[3];
+document.getElementById("categoryTitle").textContent=t[4];
+document.getElementById("sellTitle").textContent=t[5];
+document.getElementById("sellText").textContent=t[6];
+document.getElementById("sellBtn").textContent=t[7];
+document.getElementById("footerText").textContent=t[8];
+
+}
+
+function searchMarket(){
+
+let value=document.getElementById("search").value.trim();
+
+document.getElementById("result").textContent=
+value ? "Search: "+value :
+"Please enter what you need.";
+
+}
+
+function openCategory(category){
+
+document.getElementById("result").textContent=
+category+" — Coming soon!";
+
+}
+
+</script>
+
+</body>
+</html>
+HTML
