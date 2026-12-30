@@ -520,7 +520,9 @@ bucuruzi, akazi na serivisi.
 © 2026 African Market
 
 </footer>
-
+ai-chat
+ai-messages
+ai-input
 <script>
 
 const translations={
@@ -754,6 +756,544 @@ searchMarket();
 }
 
 });
+
+</script>
+<script>
+
+// ===============================
+// AFRICAN MARKET AI SEARCH
+// ===============================
+
+// UBUBIKO BW'AGATEGANYO
+// Ibi ni ibicuruzwa by'igerageza gusa.
+// Ntabwo ari amatangazo y'abacuruzi nyayo.
+
+const products = [
+
+{
+id:1,
+name:"Samsung Galaxy A14",
+category:"telefone",
+price:120000,
+location:"Kigali",
+seller:"Igerageza",
+emoji:"📱",
+description:"Telefone ya Samsung"
+},
+
+{
+id:2,
+name:"Samsung Galaxy A13",
+category:"telefone",
+price:95000,
+location:"Kigali",
+seller:"Igerageza",
+emoji:"📱",
+description:"Telefone ya Samsung"
+},
+
+{
+id:3,
+name:"Toyota Corolla",
+category:"imodoka",
+price:4800000,
+location:"Kigali",
+seller:"Igerageza",
+emoji:"🚗",
+description:"Imodoka ya Toyota"
+},
+
+{
+id:4,
+name:"Toyota RAV4",
+category:"imodoka",
+price:6500000,
+location:"Kigali",
+seller:"Igerageza",
+emoji:"🚙",
+description:"Imodoka ya Toyota"
+},
+
+{
+id:5,
+name:"Inzu yo gukodesha",
+category:"amazu",
+price:150000,
+location:"Kigali",
+seller:"Igerageza",
+emoji:"🏠",
+description:"Inzu yo gukodesha"
+},
+
+{
+id:6,
+name:"Inkweto z'abagabo",
+category:"imyenda",
+price:25000,
+location:"Kigali",
+seller:"Igerageza",
+emoji:"👟",
+description:"Inkweto"
+},
+
+{
+id:7,
+name:"Akazi k'umushoferi",
+category:"akazi",
+price:0,
+location:"Kigali",
+seller:"Igerageza",
+emoji:"💼",
+description:"Akazi ko gutwara imodoka"
+},
+
+{
+id:8,
+name:"Umuceri",
+category:"ubuhinzi",
+price:2000,
+location:"Kigali",
+seller:"Igerageza",
+emoji:"🌾",
+description:"Umuceri wo kugurisha"
+}
+
+];
+
+
+// ===============================
+// GUFUNGURA NO GUFUNGA AI
+// ===============================
+
+function toggleAI(){
+
+let chat=document.getElementById("ai-chat");
+
+if(chat.style.display==="flex"){
+
+chat.style.display="none";
+
+}else{
+
+chat.style.display="flex";
+
+}
+
+}
+
+
+// ===============================
+// KUGARAGAZA UBUTUMWA
+// ===============================
+
+function addAIMessage(text,type){
+
+let messages=document.getElementById("ai-messages");
+
+let message=document.createElement("div");
+
+message.className=type;
+
+message.textContent=text;
+
+messages.appendChild(message);
+
+messages.scrollTop=messages.scrollHeight;
+
+}
+
+
+// ===============================
+// GUSHAKISHA IGICIRO
+// ===============================
+
+function getMaxPrice(question){
+
+let clean=question
+.toLowerCase()
+.replace(/,/g,"")
+.replace(/\s/g,"");
+
+let match=clean.match(
+/(?:itarenze|itarenga|ntarenga|munsi|kugeza)(?:ya)?(\d+)/i
+);
+
+if(match){
+
+return Number(match[1]);
+
+}
+
+return null;
+
+}
+
+
+// ===============================
+// GUSHAKISHA AHANTU
+// ===============================
+
+function getLocation(question){
+
+let locations=[
+
+"kigali",
+"musanze",
+"rubavu",
+"huye",
+"muhanga",
+"nyagatare",
+"rusizi",
+"bugesera",
+"gasabo",
+"kicukiro",
+"nyarugenge"
+
+];
+
+for(let location of locations){
+
+if(question.includes(location)){
+
+return location;
+
+}
+
+}
+
+return null;
+
+}
+
+
+// ===============================
+// KUMVA ICYO UMUKILIYA ASHAKA
+// ===============================
+
+function detectCategory(question){
+
+if(
+question.includes("akazi") ||
+question.includes("umukozi") ||
+question.includes("umushoferi")
+){
+
+return "akazi";
+
+}
+
+if(
+question.includes("telefone") ||
+question.includes("phone") ||
+question.includes("samsung") ||
+question.includes("iphone")
+){
+
+return "telefone";
+
+}
+
+if(
+question.includes("inzu") ||
+question.includes("amazu") ||
+question.includes("umutungo")
+){
+
+return "amazu";
+
+}
+
+if(
+question.includes("imodoka") ||
+question.includes("toyota") ||
+question.includes("rav4") ||
+question.includes("corolla")
+){
+
+return "imodoka";
+
+}
+
+if(
+question.includes("inkweto") ||
+question.includes("imyenda") ||
+question.includes("umwenda")
+){
+
+return "imyenda";
+
+}
+
+if(
+question.includes("umuceri") ||
+question.includes("ibigori") ||
+question.includes("ubuhinzi") ||
+question.includes("imbuto")
+){
+
+return "ubuhinzi";
+
+}
+
+return null;
+
+}
+
+
+// ===============================
+// KUGARAGAZA IBICURUZWA
+// ===============================
+
+function showProduct(product){
+
+let messages=document.getElementById("ai-messages");
+
+let card=document.createElement("div");
+
+card.style.background="white";
+
+card.style.padding="12px";
+
+card.style.marginBottom="10px";
+
+card.style.borderRadius="12px";
+
+card.style.border="1px solid #ddd";
+
+let title=document.createElement("strong");
+
+title.textContent=
+product.emoji+" "+product.name;
+
+card.appendChild(title);
+
+let price=document.createElement("p");
+
+price.style.color="#087b20";
+
+price.style.fontWeight="bold";
+
+if(product.price>0){
+
+price.textContent=
+product.price.toLocaleString("en-US")+
+" Frw";
+
+}else{
+
+price.textContent="Igiciro ntikiramenyekana";
+
+}
+
+card.appendChild(price);
+
+let location=document.createElement("p");
+
+location.textContent="📍 "+product.location;
+
+card.appendChild(location);
+
+let seller=document.createElement("p");
+
+seller.textContent=
+"Umucuruzi: "+product.seller;
+
+card.appendChild(seller);
+
+let status=document.createElement("small");
+
+status.textContent=
+"Itangazo ry'igerageza";
+
+card.appendChild(status);
+
+messages.appendChild(card);
+
+messages.scrollTop=messages.scrollHeight;
+
+}
+
+
+// ===============================
+// UBWENGE BWO GUSHAKISHA
+// ===============================
+
+function askAI(question){
+
+addAIMessage(question,"ai-user");
+
+let q=question.toLowerCase();
+
+let category=detectCategory(q);
+
+let maxPrice=getMaxPrice(q);
+
+let location=getLocation(q);
+
+if(q==="muraho" || q==="hello"){
+
+addAIMessage(
+
+"Muraho! 👋 Murakaza neza muri African Market. Ni iki mushaka?",
+
+"ai-reply"
+
+);
+
+return;
+
+}
+
+if(
+q.includes("murakoze") ||
+q.includes("thank you")
+){
+
+addAIMessage(
+
+"Murakoze namwe! 😊 African Market ibafasha gushaka ibyo mukeneye.",
+
+"ai-reply"
+
+);
+
+return;
+
+}
+
+if(!category){
+
+addAIMessage(
+
+"Ni ikihe gicuruzwa cyangwa serivisi ushaka? Ushobora kwandika izina, aho ushaka kugishakira n'igiciro.",
+
+"ai-reply"
+
+);
+
+return;
+
+}
+
+
+// Gushakisha mu bubiko
+
+let results=products.filter(function(product){
+
+let matchesCategory=
+product.category===category;
+
+let matchesPrice=
+maxPrice===null ||
+(product.price>0 &&
+product.price<=maxPrice);
+
+let matchesLocation=
+location===null ||
+product.location.toLowerCase()===location;
+
+return matchesCategory &&
+matchesPrice &&
+matchesLocation;
+
+});
+
+
+// Gushakisha izina ryihariye
+
+let keywords=[
+
+"samsung",
+"iphone",
+"toyota",
+"rav4",
+"corolla",
+"inkweto",
+"umuceri"
+
+];
+
+let keyword=keywords.find(
+word=>q.includes(word)
+);
+
+if(keyword){
+
+results=results.filter(
+product=>
+(product.name+" "+product.description)
+.toLowerCase()
+.includes(keyword)
+);
+
+}
+
+
+// Iyo nta bisubizo bibonetse
+
+if(results.length===0){
+
+addAIMessage(
+
+"😔 Nta tangazo rihuye n'ibyo ushaka mbonye mu bubiko bw'igerageza. Gerageza guhindura igiciro cyangwa aho ushakira.",
+
+"ai-reply"
+
+);
+
+return;
+
+}
+
+
+// Iyo ibicuruzwa bibonetse
+
+addAIMessage(
+
+"🤖 Mbonye amatangazo "+
+
+results.length+
+
+" ahuye n'ibyo ushaka mu bubiko bw'igerageza:",
+
+"ai-reply"
+
+);
+
+
+// Kwerekana ibicuruzwa
+
+results.forEach(function(product){
+
+showProduct(product);
+
+});
+
+}
+
+
+// ===============================
+// KOHEREZA IKIBAZO
+// ===============================
+
+function sendAI(){
+
+let input=
+document.getElementById("ai-input");
+
+let question=input.value.trim();
+
+if(question===""){
+
+return;
+
+}
+
+askAI(question);
+
+input.value="";
+
+}
 
 </script>
 
