@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="rw">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -47,6 +46,7 @@ padding:10px;
 border:1px solid #ddd;
 border-radius:8px;
 background:white;
+max-width:45%;
 }
 
 .logo-area{
@@ -87,6 +87,7 @@ overflow:hidden;
 
 .search input{
 width:100%;
+min-width:0;
 padding:15px;
 border:none;
 outline:none;
@@ -96,13 +97,14 @@ font-size:16px;
 .search button{
 background:#ffb800;
 border:none;
-padding:15px;
-font-weight:bold;
+padding:15px 20px;
+font-size:18px;
 cursor:pointer;
 }
 
 section{
 padding:20px;
+scroll-margin-top:80px;
 }
 
 h2{
@@ -111,17 +113,20 @@ font-size:22px;
 
 .categories{
 display:grid;
-grid-template-columns:repeat(2,1fr);
+grid-template-columns:repeat(2,minmax(0,1fr));
 gap:12px;
 }
 
 .category{
 background:white;
+color:#10391f;
+border:0;
 padding:20px 10px;
 border-radius:15px;
 text-align:center;
 box-shadow:0 3px 12px #0000000d;
 cursor:pointer;
+font-size:15px;
 }
 
 .category span{
@@ -136,7 +141,7 @@ background:#e1f5e3;
 
 .cards{
 display:grid;
-grid-template-columns:repeat(2,1fr);
+grid-template-columns:repeat(2,minmax(0,1fr));
 gap:12px;
 }
 
@@ -172,6 +177,7 @@ color:#55715a;
 
 button{
 cursor:pointer;
+font-family:inherit;
 }
 
 .contact{
@@ -179,7 +185,7 @@ width:100%;
 background:#087b20;
 color:white;
 border:none;
-padding:12px;
+padding:12px 6px;
 border-radius:8px;
 font-weight:bold;
 }
@@ -191,6 +197,10 @@ background:#10391f;
 color:white;
 border-radius:20px;
 text-align:center;
+}
+
+.seller p{
+line-height:1.6;
 }
 
 .seller button{
@@ -220,6 +230,7 @@ background:#e5f5e7;
 border-radius:10px;
 font-size:14px;
 line-height:1.6;
+margin-bottom:15px;
 }
 
 footer{
@@ -227,6 +238,7 @@ background:#10391f;
 color:white;
 text-align:center;
 padding:25px;
+padding-bottom:85px;
 font-size:14px;
 line-height:1.7;
 }
@@ -234,6 +246,144 @@ line-height:1.7;
 #message{
 padding:10px;
 text-align:center;
+font-weight:bold;
+color:#087b20;
+}
+
+.ai-button{
+position:fixed;
+right:15px;
+bottom:20px;
+z-index:100;
+background:#ffb800;
+color:#10391f;
+border:none;
+border-radius:30px;
+padding:14px 22px;
+font-size:16px;
+font-weight:bold;
+box-shadow:0 4px 15px #0003;
+}
+
+#ai-chat{
+display:none;
+position:fixed;
+right:15px;
+bottom:80px;
+width:calc(100% - 30px);
+max-width:380px;
+height:450px;
+max-height:70vh;
+background:#f4f8f4;
+border-radius:18px;
+box-shadow:0 5px 25px #0004;
+z-index:101;
+overflow:hidden;
+flex-direction:column;
+}
+
+.ai-header{
+background:#087b20;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.ai-header button{
+background:transparent;
+border:none;
+color:white;
+font-size:20px;
+}
+
+#ai-messages{
+flex:1;
+overflow-y:auto;
+padding:12px;
+}
+
+.ai-reply{
+background:white;
+padding:12px;
+margin-bottom:10px;
+border-radius:12px;
+line-height:1.5;
+white-space:pre-line;
+font-size:14px;
+}
+
+.ai-user{
+background:#087b20;
+color:white;
+padding:12px;
+margin-bottom:10px;
+margin-left:30px;
+border-radius:12px;
+line-height:1.5;
+font-size:14px;
+overflow-wrap:anywhere;
+}
+
+.ai-input-area{
+display:flex;
+padding:10px;
+background:white;
+gap:8px;
+}
+
+.ai-input-area input{
+flex:1;
+min-width:0;
+padding:12px;
+border:1px solid #ddd;
+border-radius:10px;
+font-size:16px;
+}
+
+.ai-input-area button{
+background:#087b20;
+color:white;
+border:none;
+padding:12px 18px;
+border-radius:10px;
+font-size:18px;
+}
+
+.ai-product{
+background:white;
+padding:12px;
+margin-bottom:10px;
+border-radius:12px;
+border:1px solid #ddd;
+font-size:14px;
+}
+
+.ai-product p{
+margin:8px 0;
+}
+
+.ai-price{
+color:#087b20;
+font-weight:bold;
+}
+
+@media(min-width:768px){
+
+main{
+max-width:1000px;
+margin:auto;
+}
+
+.categories{
+grid-template-columns:repeat(4,1fr);
+}
+
+.cards{
+grid-template-columns:repeat(4,1fr);
+}
+
 }
 
 </style>
@@ -262,6 +412,8 @@ African Market
 
 </header>
 
+<main>
+
 <div class="logo-area">
 
 <img src="logo.png"
@@ -288,7 +440,8 @@ imitungo na serivisi ahantu hamwe.
 id="searchInput"
 placeholder="Shakisha hano...">
 
-<button onclick="searchMarket()">
+<button onclick="searchMarket()"
+aria-label="Search">
 🔍
 </button>
 
@@ -296,7 +449,7 @@ placeholder="Shakisha hano...">
 
 </div>
 
-<section>
+<section id="marketSection">
 
 <h2 id="categoriesTitle">
 Ibyiciro by'ubucuruzi
@@ -304,76 +457,72 @@ Ibyiciro by'ubucuruzi
 
 <div class="categories">
 
-<div class="category"
+<button class="category"
 onclick="openCategory('products')">
 <span>🛍️</span>
 <b id="catProducts">Ibicuruzwa</b>
-</div>
+</button>
 
-<div class="category"
+<button class="category"
 onclick="openCategory('cars')">
 <span>🚗</span>
 <b id="catCars">Imodoka</b>
-</div>
+</button>
 
-<div class="category"
+<button class="category"
 onclick="openCategory('property')">
 <span>🏠</span>
 <b id="catProperty">Amazu n'imitungo</b>
-</div>
+</button>
 
-<div class="category"
+<button class="category"
 onclick="openCategory('jobs')">
 <span>💼</span>
 <b id="catJobs">Akazi</b>
-</div>
+</button>
 
-<div class="category"
+<button class="category"
 onclick="openCategory('shops')">
 <span>🏪</span>
 <b id="catShops">Amaduka</b>
-</div>
+</button>
 
-<div class="category"
+<button class="category"
 onclick="openCategory('agriculture')">
 <span>🌾</span>
 <b id="catAgriculture">Ubuhinzi</b>
-</div>
+</button>
 
-<div class="category"
+<button class="category"
 onclick="openCategory('services')">
 <span>🛠️</span>
 <b id="catServices">Serivisi</b>
-</div>
+</button>
 
-<div class="category"
+<button class="category"
 onclick="openCategory('others')">
 <span>🌍</span>
 <b id="catOthers">Ibindi</b>
-</div>
+</button>
 
 </div>
 
 </section>
 
-<section>
+<section id="featuredSection">
 
 <h2 id="featuredTitle">
 Ibicuruzwa n'amatangazo
 </h2>
 
 <div class="notice" id="notice">
-
 Abacuruzi ni bo bazashyiraho
 ibicuruzwa byabo. Ibiciro n'uburyo
 bwo kwishyurana bizumvikanwaho
 hagati y'umuguzi n'umucuruzi.
-
 </div>
 
-<br>
-
-<div class="cards">
+<div class="cards" id="cards">
 
 <div class="card">
 
@@ -453,7 +602,7 @@ Vugana n'umucuruzi
 
 </div>
 
-<p id="message"></p>
+<p id="message" aria-live="polite"></p>
 
 </section>
 
@@ -471,9 +620,7 @@ ubonere abaguzi benshi.
 
 <button onclick="addProduct()"
 id="sellerButton">
-
 Shyiraho igicuruzwa
-
 </button>
 
 </div>
@@ -520,9 +667,60 @@ bucuruzi, akazi na serivisi.
 © 2026 African Market
 
 </footer>
-ai-chat
-ai-messages
-ai-input
+
+</main>
+
+<button class="ai-button"
+onclick="toggleAI()"
+aria-label="African Market AI">
+🤖 AI
+</button>
+
+<div id="ai-chat">
+
+<div class="ai-header">
+
+<b>African Market AI</b>
+
+<button onclick="toggleAI()"
+aria-label="Close">
+✖
+</button>
+
+</div>
+
+<div id="ai-messages">
+
+<div class="ai-reply" id="aiWelcome">
+Muraho! 👋
+Murakaza neza muri African Market.
+
+Ni iki mushaka?
+
+Urugero:
+• Ndashaka telefone
+• Ndashaka imodoka muri Kigali
+• Ndashaka akazi
+• Ndashaka inzu
+</div>
+
+</div>
+
+<div class="ai-input-area">
+
+<input type="text"
+id="ai-input"
+placeholder="Andika icyo ushaka...">
+
+<button onclick="sendAI()"
+aria-label="Send">
+➤
+</button>
+
+</div>
+
+</div>
+
 <script>
 
 const translations={
@@ -561,7 +759,8 @@ footerText:"Duhuza Afurika binyuze mu bucuruzi, akazi na serivisi.",
 coming:"Iki gice kiracyategurwa.",
 demo:"Iri ni itangazo ry'urugero. Nta mucuruzi urihujwe na ryo.",
 add:"Uburyo bwo gushyiraho ibicuruzwa buracyategurwa.",
-notFound:"Nta bisubizo bihari kuri ubu."
+notFound:"Nta bisubizo bihari kuri ubu.",
+found:"Ibisubizo by'igerageza:"
 },
 
 en:{
@@ -598,12 +797,13 @@ footerText:"Connecting Africa through commerce, jobs and services.",
 coming:"This section is under development.",
 demo:"This is a sample listing. No seller is connected yet.",
 add:"Product posting is under development.",
-notFound:"No results available yet."
+notFound:"No results available yet.",
+found:"Demo results:"
 },
 
 fr:{
 welcome:"Le marché de l'Afrique",
-description:"Connectez les vendeurs et les acheteurs. Trouvez des produits, des emplois, des voitures et des services.",
+description:"Connectez les vendeurs et les acheteurs. Trouvez des produits, des emplois, des voitures, des biens immobiliers et des services.",
 search:"Rechercher ici...",
 categoriesTitle:"Catégories",
 catProducts:"Produits",
@@ -627,7 +827,7 @@ sellerText:"Publiez vos produits sur African Market pour trouver plus de clients
 sellerButton:"Publier un produit",
 trustTitle:"Comment ça marche",
 trust1:"✓ Les vendeurs publient leurs produits.",
-trust2:"✓ Les acheteurs recherchent leurs besoins.",
+trust2:"✓ Les acheteurs recherchent ce dont ils ont besoin.",
 trust3:"✓ African Market les met en relation.",
 trust4:"✓ Le paiement est convenu directement.",
 trust5:"✓ Les chercheurs d'emploi ne doivent pas payer pour postuler.",
@@ -635,7 +835,8 @@ footerText:"Connecter l'Afrique par le commerce, l'emploi et les services.",
 coming:"Cette section est en préparation.",
 demo:"Ceci est une annonce exemple, sans vendeur associé.",
 add:"La publication des produits est en préparation.",
-notFound:"Aucun résultat disponible."
+notFound:"Aucun résultat disponible.",
+found:"Résultats de démonstration :"
 },
 
 sw:{
@@ -672,14 +873,24 @@ footerText:"Kuunganisha Afrika kupitia biashara, kazi na huduma.",
 coming:"Sehemu hii bado inaandaliwa.",
 demo:"Hili ni tangazo la mfano. Hakuna muuzaji aliyeunganishwa.",
 add:"Uwekaji wa bidhaa bado unaandaliwa.",
-notFound:"Hakuna matokeo kwa sasa."
+notFound:"Hakuna matokeo kwa sasa.",
+found:"Matokeo ya mfano:"
 }
 
 };
 
+function currentLanguage(){
+
+const lang=document.getElementById("language").value;
+
+return translations[lang];
+
+}
+
 function changeLanguage(){
 
 const lang=document.getElementById("language").value;
+
 const data=translations[lang];
 
 document.documentElement.lang=lang;
@@ -706,21 +917,44 @@ document.getElementById("contact"+i).textContent=data.contact;
 
 document.getElementById("message").textContent="";
 
-}
-
-function currentLanguage(){
-
-const lang=document.getElementById("language").value;
-
-return translations[lang];
+updateAIWelcome();
 
 }
 
 function openCategory(category){
 
-document.getElementById("message").textContent=currentLanguage().coming;
+const categoryNames={
 
-document.getElementById("featuredTitle").scrollIntoView({behavior:"smooth"});
+products:"Ibicuruzwa",
+cars:"Imodoka",
+property:"Amazu",
+jobs:"Akazi",
+shops:"Amaduka",
+agriculture:"Ubuhinzi",
+services:"Serivisi",
+others:"Ibindi"
+
+};
+
+const query=categoryNames[category];
+
+const results=findProducts(query);
+
+document.getElementById("featuredSection").scrollIntoView({
+behavior:"smooth"
+});
+
+if(results.length>0){
+
+document.getElementById("message").textContent=
+currentLanguage().found+" "+results.map(p=>p.name).join(", ");
+
+}else{
+
+document.getElementById("message").textContent=
+currentLanguage().coming;
+
+}
 
 }
 
@@ -741,34 +975,58 @@ function searchMarket(){
 const input=document.getElementById("searchInput").value.trim();
 
 if(input===""){
+
 document.getElementById("searchInput").focus();
+
 return;
-}
-
-document.getElementById("message").textContent=currentLanguage().notFound;
 
 }
 
-document.getElementById("searchInput").addEventListener("keydown",function(event){
+const results=findProducts(input);
+
+document.getElementById("featuredSection").scrollIntoView({
+behavior:"smooth"
+});
+
+if(results.length>0){
+
+document.getElementById("message").textContent=
+currentLanguage().found+" "+results.map(p=>p.name).join(", ");
+
+}else{
+
+document.getElementById("message").textContent=
+currentLanguage().notFound;
+
+}
+
+}
+
+document.getElementById("searchInput")
+.addEventListener("keydown",function(event){
 
 if(event.key==="Enter"){
+
+event.preventDefault();
+
 searchMarket();
+
 }
 
 });
 
 </script>
+
 <script>
 
 // ===============================
 // AFRICAN MARKET AI SEARCH
 // ===============================
 
-// UBUBIKO BW'AGATEGANYO
-// Ibi ni ibicuruzwa by'igerageza gusa.
-// Ntabwo ari amatangazo y'abacuruzi nyayo.
+// IBICURUZWA BY'IGERAGEZA GUSA.
+// SI IBY'ABACURUZI NYABO.
 
-const products = [
+const products=[
 
 {
 id:1,
@@ -860,14 +1118,13 @@ description:"Umuceri wo kugurisha"
 
 ];
 
-
 // ===============================
 // GUFUNGURA NO GUFUNGA AI
 // ===============================
 
 function toggleAI(){
 
-let chat=document.getElementById("ai-chat");
+const chat=document.getElementById("ai-chat");
 
 if(chat.style.display==="flex"){
 
@@ -877,10 +1134,11 @@ chat.style.display="none";
 
 chat.style.display="flex";
 
-}
+document.getElementById("ai-input").focus();
 
 }
 
+}
 
 // ===============================
 // KUGARAGAZA UBUTUMWA
@@ -888,9 +1146,9 @@ chat.style.display="flex";
 
 function addAIMessage(text,type){
 
-let messages=document.getElementById("ai-messages");
+const messages=document.getElementById("ai-messages");
 
-let message=document.createElement("div");
+const message=document.createElement("div");
 
 message.className=type;
 
@@ -902,20 +1160,18 @@ messages.scrollTop=messages.scrollHeight;
 
 }
 
-
 // ===============================
 // GUSHAKISHA IGICIRO
 // ===============================
 
 function getMaxPrice(question){
 
-let clean=question
+const clean=question
 .toLowerCase()
-.replace(/,/g,"")
-.replace(/\s/g,"");
+.replace(/[,.\s]/g,"");
 
-let match=clean.match(
-/(?:itarenze|itarenga|ntarenga|munsi|kugeza)(?:ya)?(\d+)/i
+const match=clean.match(
+/(?:itarenze|itarenga|ntarenga|munsi|kugeza)(?:ya)?(\d+)/
 );
 
 if(match){
@@ -927,7 +1183,6 @@ return Number(match[1]);
 return null;
 
 }
-
 
 // ===============================
 // GUSHAKISHA AHANTU
@@ -973,9 +1228,12 @@ return null;
 function detectCategory(question){
 
 if(
+
 question.includes("akazi") ||
 question.includes("umukozi") ||
-question.includes("umushoferi")
+question.includes("umushoferi") ||
+question.includes("job")
+
 ){
 
 return "akazi";
@@ -983,10 +1241,12 @@ return "akazi";
 }
 
 if(
+
 question.includes("telefone") ||
 question.includes("phone") ||
 question.includes("samsung") ||
 question.includes("iphone")
+
 ){
 
 return "telefone";
@@ -994,9 +1254,12 @@ return "telefone";
 }
 
 if(
+
 question.includes("inzu") ||
 question.includes("amazu") ||
-question.includes("umutungo")
+question.includes("umutungo") ||
+question.includes("house")
+
 ){
 
 return "amazu";
@@ -1004,10 +1267,13 @@ return "amazu";
 }
 
 if(
+
 question.includes("imodoka") ||
 question.includes("toyota") ||
 question.includes("rav4") ||
-question.includes("corolla")
+question.includes("corolla") ||
+question.includes("car")
+
 ){
 
 return "imodoka";
@@ -1015,9 +1281,12 @@ return "imodoka";
 }
 
 if(
+
 question.includes("inkweto") ||
 question.includes("imyenda") ||
-question.includes("umwenda")
+question.includes("umwenda") ||
+question.includes("clothes")
+
 ){
 
 return "imyenda";
@@ -1025,10 +1294,13 @@ return "imyenda";
 }
 
 if(
+
 question.includes("umuceri") ||
 question.includes("ibigori") ||
 question.includes("ubuhinzi") ||
-question.includes("imbuto")
+question.includes("imbuto") ||
+question.includes("rice")
+
 ){
 
 return "ubuhinzi";
@@ -1046,11 +1318,14 @@ return null;
 
 function showProduct(product){
 
-let messages=document.getElementById("ai-messages");
+let messages=
+document.getElementById("ai-messages");
 
 let card=document.createElement("div");
 
 card.style.background="white";
+
+card.style.color="#10391f";
 
 card.style.padding="12px";
 
@@ -1060,12 +1335,14 @@ card.style.borderRadius="12px";
 
 card.style.border="1px solid #ddd";
 
+
 let title=document.createElement("strong");
 
 title.textContent=
 product.emoji+" "+product.name;
 
 card.appendChild(title);
+
 
 let price=document.createElement("p");
 
@@ -1076,22 +1353,26 @@ price.style.fontWeight="bold";
 if(product.price>0){
 
 price.textContent=
-product.price.toLocaleString("en-US")+
-" Frw";
+product.price.toLocaleString("en-US")
++" Frw";
 
 }else{
 
-price.textContent="Igiciro ntikiramenyekana";
+price.textContent=
+"Igiciro ntikiramenyekana";
 
 }
 
 card.appendChild(price);
 
+
 let location=document.createElement("p");
 
-location.textContent="📍 "+product.location;
+location.textContent=
+"📍 "+product.location;
 
 card.appendChild(location);
+
 
 let seller=document.createElement("p");
 
@@ -1100,6 +1381,15 @@ seller.textContent=
 
 card.appendChild(seller);
 
+
+let description=document.createElement("p");
+
+description.textContent=
+product.description;
+
+card.appendChild(description);
+
+
 let status=document.createElement("small");
 
 status.textContent=
@@ -1107,9 +1397,11 @@ status.textContent=
 
 card.appendChild(status);
 
+
 messages.appendChild(card);
 
-messages.scrollTop=messages.scrollHeight;
+messages.scrollTop=
+messages.scrollHeight;
 
 }
 
@@ -1122,7 +1414,7 @@ function askAI(question){
 
 addAIMessage(question,"ai-user");
 
-let q=question.toLowerCase();
+let q=question.toLowerCase().trim();
 
 let category=detectCategory(q);
 
@@ -1130,7 +1422,16 @@ let maxPrice=getMaxPrice(q);
 
 let location=getLocation(q);
 
-if(q==="muraho" || q==="hello"){
+
+// GUSUHUZA
+
+if(
+
+q==="muraho" ||
+q==="hello" ||
+q==="hi"
+
+){
 
 addAIMessage(
 
@@ -1144,9 +1445,14 @@ return;
 
 }
 
+
+// GUSHIMIRA
+
 if(
+
 q.includes("murakoze") ||
 q.includes("thank you")
+
 ){
 
 addAIMessage(
@@ -1160,6 +1466,9 @@ addAIMessage(
 return;
 
 }
+
+
+// IYO ATAMENYE ICYO USHAKA
 
 if(!category){
 
@@ -1176,7 +1485,9 @@ return;
 }
 
 
-// Gushakisha mu bubiko
+// ===============================
+// GUSHAKISHA MU BUBIKO
+// ===============================
 
 let results=products.filter(function(product){
 
@@ -1184,22 +1495,40 @@ let matchesCategory=
 product.category===category;
 
 let matchesPrice=
+
 maxPrice===null ||
-(product.price>0 &&
-product.price<=maxPrice);
+
+(
+
+product.price>0 &&
+
+product.price<=maxPrice
+
+);
 
 let matchesLocation=
-location===null ||
-product.location.toLowerCase()===location;
 
-return matchesCategory &&
+location===null ||
+
+product.location.toLowerCase()
+===location;
+
+return (
+
+matchesCategory &&
+
 matchesPrice &&
-matchesLocation;
+
+matchesLocation
+
+);
 
 });
 
 
-// Gushakisha izina ryihariye
+// ===============================
+// GUSHAKISHA IZINA RYIHARIYE
+// ===============================
 
 let keywords=[
 
@@ -1208,34 +1537,44 @@ let keywords=[
 "toyota",
 "rav4",
 "corolla",
-"inkweto",
-"umuceri"
+"umuceri",
+"inkweto"
 
 ];
 
-let keyword=keywords.find(
-word=>q.includes(word)
-);
+for(let keyword of keywords){
 
-if(keyword){
+if(q.includes(keyword)){
 
 results=results.filter(
-product=>
-(product.name+" "+product.description)
-.toLowerCase()
+
+function(product){
+
+return (
+
+product.name.toLowerCase()
 .includes(keyword)
+
 );
 
 }
 
+);
 
-// Iyo nta bisubizo bibonetse
+}
+
+}
+
+
+// ===============================
+// IYO ATAKIBONYE
+// ===============================
 
 if(results.length===0){
 
 addAIMessage(
 
-"😔 Nta tangazo rihuye n'ibyo ushaka mbonye mu bubiko bw'igerageza. Gerageza guhindura igiciro cyangwa aho ushakira.",
+"Mbabarira, nta gicuruzwa gihuye n'ibyo ushaka mu bubiko bw'igerageza. Gerageza guhindura igiciro cyangwa aho ushakira.",
 
 "ai-reply"
 
@@ -1246,22 +1585,22 @@ return;
 }
 
 
-// Iyo ibicuruzwa bibonetse
+// ===============================
+// IYO AKIBONYE
+// ===============================
 
 addAIMessage(
 
-"🤖 Mbonye amatangazo "+
+"Nabonye amatangazo y'igerageza agera kuri "+
 
 results.length+
 
-" ahuye n'ibyo ushaka mu bubiko bw'igerageza:",
+". Dore ibisubizo:",
 
 "ai-reply"
 
 );
 
-
-// Kwerekana ibicuruzwa
 
 results.forEach(function(product){
 
@@ -1269,11 +1608,20 @@ showProduct(product);
 
 });
 
+
+addAIMessage(
+
+"Ibi ni ibicuruzwa by'igerageza gusa, si amatangazo y'abacuruzi nyabo.",
+
+"ai-reply"
+
+);
+
 }
 
 
 // ===============================
-// KOHEREZA IKIBAZO
+// KOHEREZA UBUTUMWA MURI AI
 // ===============================
 
 function sendAI(){
@@ -1285,6 +1633,8 @@ let question=input.value.trim();
 
 if(question===""){
 
+input.focus();
+
 return;
 
 }
@@ -1293,7 +1643,27 @@ askAI(question);
 
 input.value="";
 
+input.focus();
+
 }
+
+
+// ===============================
+// KOHEREZA UKORESHEJE ENTER
+// ===============================
+
+document.getElementById("ai-input")
+.addEventListener("keydown",function(event){
+
+if(event.key==="Enter"){
+
+event.preventDefault();
+
+sendAI();
+
+}
+
+});
 
 </script>
 
