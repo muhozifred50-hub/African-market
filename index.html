@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="rw">
 
 <head>
@@ -29,7 +29,7 @@ z-index:10;
 box-shadow:0 2px 10px #00000012;
 }
 
-.header-top{
+.top{
 display:flex;
 justify-content:space-between;
 align-items:center;
@@ -47,70 +47,66 @@ padding:10px;
 border:1px solid #ddd;
 border-radius:8px;
 background:white;
-max-width:130px;
 }
 
 .logo-area{
-background:linear-gradient(135deg,#064517,#079b26);
-color:white;
-border-radius:0 0 30px 30px;
+text-align:center;
+padding:20px;
 }
 
 .logo-area img{
 width:100%;
 max-width:400px;
-border-radius:15px;
+height:auto;
 }
 
-.logo-area h1{
-font-size:28px;
-margin-bottom:10px;
+.hero{
+background:linear-gradient(135deg,#064517,#079b26);
+color:white;
+padding:35px 20px;
+border-radius:0 0 30px 30px;
+text-align:center;
 }
 
-.logo-area p{
-font-size:16px;
-line-height:1.5;
+.hero h1{
+font-size:30px;
+margin:10px 0;
 }
 
-.search-area{
+.hero p{
+line-height:1.6;
+}
+
+.search{
 display:flex;
+margin-top:20px;
 background:white;
 border-radius:12px;
-padding:5px;
-margin-top:20px;
+overflow:hidden;
 }
 
-.search-area input{
+.search input{
 width:100%;
+padding:15px;
 border:none;
 outline:none;
-padding:13px;
-font-size:15px;
-background:transparent;
+font-size:16px;
 }
 
-button{
+.search button{
+background:#ffb800;
 border:none;
+padding:15px;
+font-weight:bold;
 cursor:pointer;
 }
 
-.search-area button{
-background:#087b20;
-color:white;
-padding:12px 18px;
-border-radius:9px;
-font-weight:bold;
+section{
+padding:20px;
 }
 
-main{
-padding:15px;
-max-width:1000px;
-margin:auto;
-}
-
-.section-title{
+h2{
 font-size:22px;
-margin-top:25px;
 }
 
 .categories{
@@ -122,85 +118,122 @@ gap:12px;
 .category{
 background:white;
 padding:20px 10px;
-text-align:center;
 border-radius:15px;
+text-align:center;
 box-shadow:0 3px 12px #0000000d;
 cursor:pointer;
-border:1px solid #e5eee5;
-transition:0.2s;
 }
 
-.category:hover{
-background:#e5f8e8;
-transform:translateY(-3px);
-}
-
-.category .emoji{
-font-size:35px;
+.category span{
 display:block;
+font-size:35px;
 margin-bottom:10px;
 }
 
-.category h3{
-font-size:16px;
-margin:0;
+.category:hover{
+background:#e1f5e3;
 }
 
-.category p{
-font-size:12px;
-color:#66776a;
-margin-bottom:0;
+.cards{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
 }
 
-.about{
-background:#e5f5e8;
-padding:20px;
+.card{
+background:white;
 border-radius:15px;
-margin-top:25px;
-line-height:1.6;
+overflow:hidden;
+box-shadow:0 3px 12px #0000000d;
+}
+
+.card-photo{
+height:120px;
+background:#e4f1e5;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:55px;
+}
+
+.card-info{
+padding:12px;
+}
+
+.card h3{
+font-size:16px;
+margin:5px 0;
+}
+
+.card p{
+font-size:14px;
+color:#55715a;
+}
+
+button{
+cursor:pointer;
+}
+
+.contact{
+width:100%;
+background:#087b20;
+color:white;
+border:none;
+padding:12px;
+border-radius:8px;
+font-weight:bold;
 }
 
 .seller{
+margin:20px;
+padding:25px;
 background:#10391f;
 color:white;
-padding:25px 15px;
+border-radius:20px;
 text-align:center;
-border-radius:15px;
-margin-top:25px;
 }
 
 .seller button{
-background:#ffca28;
+background:#ffb800;
 color:#10391f;
-padding:14px 25px;
+border:none;
+padding:15px 25px;
 border-radius:10px;
 font-size:16px;
 font-weight:bold;
 }
 
-#result{
-text-align:center;
+.trust{
+background:white;
+padding:20px;
+margin:20px;
+border-radius:15px;
+}
+
+.trust p{
+line-height:1.7;
+}
+
+.notice{
 padding:15px;
-color:#087b20;
+background:#e5f5e7;
+border-radius:10px;
+font-size:14px;
+line-height:1.6;
 }
 
 footer{
+background:#10391f;
+color:white;
 text-align:center;
 padding:25px;
-font-size:13px;
-color:#66776a;
+font-size:14px;
+line-height:1.7;
 }
 
-@media(min-width:700px){
-
-.categories{
-grid-template-columns:repeat(4,1fr);
-}
-
-.logo-area h1{
-font-size:40px;
-}
-
+#message{
+padding:10px;
+text-align:center;
 }
 
 </style>
@@ -210,167 +243,281 @@ font-size:40px;
 
 <header>
 
-<div class="header-top">
+<div class="top">
 
 <div class="brand">
-🌍 African Market
+African Market
 </div>
 
 <select id="language" onchange="changeLanguage()">
+
 <option value="rw">Kinyarwanda</option>
 <option value="en">English</option>
 <option value="fr">Français</option>
 <option value="sw">Kiswahili</option>
+
 </select>
 
 </div>
 
 </header>
 
-<section class="logo-area">
+<div class="logo-area">
 
-  <img src="logo.png"
-alt="African Market Logo">
+<img src="logo.png"
+alt="African Market"
+onerror="this.style.display='none'">
+
+</div>
+
+<div class="hero">
 
 <h1 id="welcome">
 Isoko rya Afurika
 </h1>
 
-<p id="subtitle">
-Gura, gurisha, shaka akazi kandi ubone serivisi muri Afurika.
+<p id="description">
+Huza abacuruzi n'abaguzi.
+Shaka ibicuruzwa, akazi, imodoka,
+imitungo na serivisi ahantu hamwe.
 </p>
 
-<div class="search-area">
+<div class="search">
 
-<input
-type="text"
-id="search"
-placeholder="Shakisha icyo ukeneye...">
+<input type="text"
+id="searchInput"
+placeholder="Shakisha hano...">
 
-<button onclick="searchMarket()" id="searchButton">
-Shaka
+<button onclick="searchMarket()">
+🔍
 </button>
 
 </div>
 
-</section>
+</div>
 
-<main>
+<section>
 
-<h2 class="section-title" id="categoryTitle">
-Shakisha mu byiciro
+<h2 id="categoriesTitle">
+Ibyiciro by'ubucuruzi
 </h2>
 
 <div class="categories">
 
-<div class="category" data-key="products"
+<div class="category"
 onclick="openCategory('products')">
-<span class="emoji">🛍️</span>
-<h3>Ibicuruzwa</h3>
-<p>Products</p>
+<span>🛍️</span>
+<b id="catProducts">Ibicuruzwa</b>
 </div>
 
-<div class="category" data-key="cars"
+<div class="category"
 onclick="openCategory('cars')">
-<span class="emoji">🚘</span>
-<h3>Ibinyabiziga</h3>
-<p>Cars & Spare Parts</p>
+<span>🚗</span>
+<b id="catCars">Imodoka</b>
 </div>
 
-<div class="category" data-key="property"
+<div class="category"
 onclick="openCategory('property')">
-<span class="emoji">🏠</span>
-<h3>Amazu n'amasambu</h3>
-<p>Real Estate</p>
+<span>🏠</span>
+<b id="catProperty">Amazu n'imitungo</b>
 </div>
 
-<div class="category" data-key="jobs"
+<div class="category"
 onclick="openCategory('jobs')">
-<span class="emoji">💼</span>
-<h3>Akazi</h3>
-<p>Jobs</p>
+<span>💼</span>
+<b id="catJobs">Akazi</b>
 </div>
 
-<div class="category" data-key="agriculture"
-onclick="openCategory('agriculture')">
-<span class="emoji">🌾</span>
-<h3>Ubuhinzi</h3>
-<p>Agriculture</p>
-</div>
-
-<div class="category" data-key="shops"
+<div class="category"
 onclick="openCategory('shops')">
-<span class="emoji">🏪</span>
-<h3>Amaduka</h3>
-<p>Shops</p>
+<span>🏪</span>
+<b id="catShops">Amaduka</b>
 </div>
 
-<div class="category" data-key="services"
+<div class="category"
+onclick="openCategory('agriculture')">
+<span>🌾</span>
+<b id="catAgriculture">Ubuhinzi</b>
+</div>
+
+<div class="category"
 onclick="openCategory('services')">
-<span class="emoji">🛠️</span>
-<h3>Serivisi</h3>
-<p>Services</p>
+<span>🛠️</span>
+<b id="catServices">Serivisi</b>
 </div>
 
-<div class="category" data-key="electronics"
-onclick="openCategory('electronics')">
-<span class="emoji">📱</span>
-<h3>Ikoranabuhanga</h3>
-<p>Electronics</p>
+<div class="category"
+onclick="openCategory('others')">
+<span>🌍</span>
+<b id="catOthers">Ibindi</b>
 </div>
 
 </div>
-
-<div id="result"></div>
-
-<section class="about">
-
-<h2 id="aboutTitle">
-Kuki African Market?
-</h2>
-
-<p id="aboutText">
-African Market ni urubuga ruhuza abagura,
-abagurisha, abafite akazi n'abagashaka
-n'abatanga serivisi muri Afurika.
-</p>
-
-<p id="aboutText2">
-Intego yacu ni koroshya ubucuruzi
-no gufasha abantu kubona amahirwe mashya.
-</p>
 
 </section>
 
-<section class="seller">
+<section>
+
+<h2 id="featuredTitle">
+Ibicuruzwa n'amatangazo
+</h2>
+
+<div class="notice" id="notice">
+
+Abacuruzi ni bo bazashyiraho
+ibicuruzwa byabo. Ibiciro n'uburyo
+bwo kwishyurana bizumvikanwaho
+hagati y'umuguzi n'umucuruzi.
+
+</div>
+
+<br>
+
+<div class="cards">
+
+<div class="card">
+
+<div class="card-photo">📱</div>
+
+<div class="card-info">
+
+<h3 id="item1">Telefoni</h3>
+
+<p id="example1">Urugero rw'itangazo</p>
+
+<button class="contact"
+onclick="contactSeller()"
+id="contact1">
+Vugana n'umucuruzi
+</button>
+
+</div>
+</div>
+
+<div class="card">
+
+<div class="card-photo">👕</div>
+
+<div class="card-info">
+
+<h3 id="item2">Imyenda</h3>
+
+<p id="example2">Urugero rw'itangazo</p>
+
+<button class="contact"
+onclick="contactSeller()"
+id="contact2">
+Vugana n'umucuruzi
+</button>
+
+</div>
+</div>
+
+<div class="card">
+
+<div class="card-photo">🚙</div>
+
+<div class="card-info">
+
+<h3 id="item3">Imodoka</h3>
+
+<p id="example3">Urugero rw'itangazo</p>
+
+<button class="contact"
+onclick="contactSeller()"
+id="contact3">
+Vugana n'umucuruzi
+</button>
+
+</div>
+</div>
+
+<div class="card">
+
+<div class="card-photo">🏡</div>
+
+<div class="card-info">
+
+<h3 id="item4">Inzu</h3>
+
+<p id="example4">Urugero rw'itangazo</p>
+
+<button class="contact"
+onclick="contactSeller()"
+id="contact4">
+Vugana n'umucuruzi
+</button>
+
+</div>
+</div>
+
+</div>
+
+<p id="message"></p>
+
+</section>
+
+<div class="seller">
 
 <h2 id="sellerTitle">
-Ufite icyo ushaka kugurisha?
+Ufite ibyo ucuruza?
 </h2>
 
 <p id="sellerText">
-Tangaza ibicuruzwa byawe ku buntu.
+Shyira ibicuruzwa byawe kuri
+African Market kugira ngo
+ubonere abaguzi benshi.
 </p>
 
-<button onclick="startSelling()" id="sellerButton">
-Tangira kugurisha
+<button onclick="addProduct()"
+id="sellerButton">
+
+Shyiraho igicuruzwa
+
 </button>
 
-</section>
+</div>
 
-</main>
+<div class="trust">
+
+<h2 id="trustTitle">
+Uburyo African Market ikora
+</h2>
+
+<p id="trust1">
+✓ Umucuruzi ashyiraho ibicuruzwa bye.
+</p>
+
+<p id="trust2">
+✓ Umuguzi ashakisha ibyo akeneye.
+</p>
+
+<p id="trust3">
+✓ African Market ibafasha guhura.
+</p>
+
+<p id="trust4">
+✓ Umuguzi n'umucuruzi bumvikana
+uburyo bwo kwishyurana.
+</p>
+
+<p id="trust5">
+✓ Abashaka akazi ntibagomba
+kwishyura ngo basabe akazi.
+</p>
+
+</div>
 
 <footer>
 
-<p>🌍 AFRICAN MARKET</p>
+<strong>African Market</strong>
 
-<p>
-Connecting Africa through business
+<p id="footerText">
+Duhuza Afurika binyuze mu
+bucuruzi, akazi na serivisi.
 </p>
 
-<p>
 © 2026 African Market
-</p>
 
 </footer>
 
@@ -380,173 +527,230 @@ const translations={
 
 rw:{
 welcome:"Isoko rya Afurika",
-subtitle:"Gura, gurisha, shaka akazi kandi ubone serivisi muri Afurika.",
-search:"Shakisha icyo ukeneye...",
-searchButton:"Shaka",
-categoryTitle:"Shakisha mu byiciro",
-aboutTitle:"Kuki African Market?",
-aboutText:"African Market ni urubuga ruhuza abagura, abagurisha, abafite akazi n'abagashaka n'abatanga serivisi muri Afurika.",
-aboutText2:"Intego yacu ni koroshya ubucuruzi no gufasha abantu kubona amahirwe mashya.",
-sellerTitle:"Ufite icyo ushaka kugurisha?",
-sellerText:"Tangaza ibicuruzwa byawe ku buntu.",
-sellerButton:"Tangira kugurisha",
-categories:["Ibicuruzwa","Ibinyabiziga","Amazu n'amasambu","Akazi","Ubuhinzi","Amaduka","Serivisi","Ikoranabuhanga"]
+description:"Huza abacuruzi n'abaguzi. Shaka ibicuruzwa, akazi, imodoka, imitungo na serivisi ahantu hamwe.",
+search:"Shakisha hano...",
+categoriesTitle:"Ibyiciro by'ubucuruzi",
+catProducts:"Ibicuruzwa",
+catCars:"Imodoka",
+catProperty:"Amazu n'imitungo",
+catJobs:"Akazi",
+catShops:"Amaduka",
+catAgriculture:"Ubuhinzi",
+catServices:"Serivisi",
+catOthers:"Ibindi",
+featuredTitle:"Ibicuruzwa n'amatangazo",
+notice:"Abacuruzi ni bo bazashyiraho ibicuruzwa byabo. Ibiciro n'uburyo bwo kwishyurana bizumvikanwaho hagati y'umuguzi n'umucuruzi.",
+item1:"Telefoni",
+item2:"Imyenda",
+item3:"Imodoka",
+item4:"Inzu",
+example:"Urugero rw'itangazo",
+contact:"Vugana n'umucuruzi",
+sellerTitle:"Ufite ibyo ucuruza?",
+sellerText:"Shyira ibicuruzwa byawe kuri African Market kugira ngo ubonere abaguzi benshi.",
+sellerButton:"Shyiraho igicuruzwa",
+trustTitle:"Uburyo African Market ikora",
+trust1:"✓ Umucuruzi ashyiraho ibicuruzwa bye.",
+trust2:"✓ Umuguzi ashakisha ibyo akeneye.",
+trust3:"✓ African Market ibafasha guhura.",
+trust4:"✓ Umuguzi n'umucuruzi bumvikana uburyo bwo kwishyurana.",
+trust5:"✓ Abashaka akazi ntibagomba kwishyura ngo basabe akazi.",
+footerText:"Duhuza Afurika binyuze mu bucuruzi, akazi na serivisi.",
+coming:"Iki gice kiracyategurwa.",
+demo:"Iri ni itangazo ry'urugero. Nta mucuruzi urihujwe na ryo.",
+add:"Uburyo bwo gushyiraho ibicuruzwa buracyategurwa.",
+notFound:"Nta bisubizo bihari kuri ubu."
 },
 
 en:{
-welcome:"The African Marketplace",
-subtitle:"Buy, sell, find jobs and discover services across Africa.",
-search:"Search for anything...",
-searchButton:"Search",
-categoryTitle:"Browse categories",
-aboutTitle:"Why African Market?",
-aboutText:"African Market connects buyers, sellers, employers, job seekers and service providers across Africa.",
-aboutText2:"Our mission is to simplify business and create new opportunities.",
+welcome:"Africa's Marketplace",
+description:"Connect buyers and sellers. Find products, jobs, cars, property and services in one place.",
+search:"Search here...",
+categoriesTitle:"Marketplace Categories",
+catProducts:"Products",
+catCars:"Cars",
+catProperty:"Property",
+catJobs:"Jobs",
+catShops:"Shops",
+catAgriculture:"Agriculture",
+catServices:"Services",
+catOthers:"Others",
+featuredTitle:"Products and Listings",
+notice:"Sellers will post their own products. Buyers and sellers will agree on prices and payment methods directly.",
+item1:"Phone",
+item2:"Clothes",
+item3:"Car",
+item4:"House",
+example:"Example listing",
+contact:"Contact seller",
 sellerTitle:"Have something to sell?",
-sellerText:"List your products for free.",
-sellerButton:"Start selling",
-categories:["Products","Vehicles","Property","Jobs","Agriculture","Shops","Services","Electronics"]
+sellerText:"Post your products on African Market and reach more customers.",
+sellerButton:"Post a product",
+trustTitle:"How African Market works",
+trust1:"✓ Sellers post their own products.",
+trust2:"✓ Buyers search for what they need.",
+trust3:"✓ African Market connects them.",
+trust4:"✓ Buyers and sellers agree on payment directly.",
+trust5:"✓ Job seekers should not pay to apply for jobs.",
+footerText:"Connecting Africa through commerce, jobs and services.",
+coming:"This section is under development.",
+demo:"This is a sample listing. No seller is connected yet.",
+add:"Product posting is under development.",
+notFound:"No results available yet."
 },
 
 fr:{
-welcome:"Le marché africain",
-subtitle:"Achetez, vendez, trouvez un emploi et des services en Afrique.",
-search:"Rechercher...",
-searchButton:"Chercher",
-categoryTitle:"Explorer les catégories",
-aboutTitle:"Pourquoi African Market?",
-aboutText:"African Market connecte les acheteurs, les vendeurs, les employeurs et les prestataires de services.",
-aboutText2:"Notre mission est de simplifier le commerce et de créer de nouvelles opportunités.",
-sellerTitle:"Vous avez quelque chose à vendre?",
-sellerText:"Publiez vos produits gratuitement.",
-sellerButton:"Commencer à vendre",
-categories:["Produits","Véhicules","Immobilier","Emplois","Agriculture","Boutiques","Services","Électronique"]
+welcome:"Le marché de l'Afrique",
+description:"Connectez les vendeurs et les acheteurs. Trouvez des produits, des emplois, des voitures et des services.",
+search:"Rechercher ici...",
+categoriesTitle:"Catégories",
+catProducts:"Produits",
+catCars:"Voitures",
+catProperty:"Immobilier",
+catJobs:"Emplois",
+catShops:"Boutiques",
+catAgriculture:"Agriculture",
+catServices:"Services",
+catOthers:"Autres",
+featuredTitle:"Produits et annonces",
+notice:"Les vendeurs publieront leurs propres produits. Les acheteurs et les vendeurs conviendront directement des prix et du paiement.",
+item1:"Téléphone",
+item2:"Vêtements",
+item3:"Voiture",
+item4:"Maison",
+example:"Exemple d'annonce",
+contact:"Contacter le vendeur",
+sellerTitle:"Vous avez quelque chose à vendre ?",
+sellerText:"Publiez vos produits sur African Market pour trouver plus de clients.",
+sellerButton:"Publier un produit",
+trustTitle:"Comment ça marche",
+trust1:"✓ Les vendeurs publient leurs produits.",
+trust2:"✓ Les acheteurs recherchent leurs besoins.",
+trust3:"✓ African Market les met en relation.",
+trust4:"✓ Le paiement est convenu directement.",
+trust5:"✓ Les chercheurs d'emploi ne doivent pas payer pour postuler.",
+footerText:"Connecter l'Afrique par le commerce, l'emploi et les services.",
+coming:"Cette section est en préparation.",
+demo:"Ceci est une annonce exemple, sans vendeur associé.",
+add:"La publication des produits est en préparation.",
+notFound:"Aucun résultat disponible."
 },
 
 sw:{
 welcome:"Soko la Afrika",
-subtitle:"Nunua, uza, tafuta kazi na huduma kote Afrika.",
-search:"Tafuta unachohitaji...",
-searchButton:"Tafuta",
-categoryTitle:"Vinjari makundi",
-aboutTitle:"Kwa nini African Market?",
-aboutText:"African Market inaunganisha wanunuzi, wauzaji, waajiri na watoa huduma kote Afrika.",
-aboutText2:"Dhamira yetu ni kurahisisha biashara na kuunda fursa mpya.",
+description:"Unganisha wanunuzi na wauzaji. Tafuta bidhaa, kazi, magari, mali na huduma sehemu moja.",
+search:"Tafuta hapa...",
+categoriesTitle:"Aina za biashara",
+catProducts:"Bidhaa",
+catCars:"Magari",
+catProperty:"Nyumba na mali",
+catJobs:"Kazi",
+catShops:"Maduka",
+catAgriculture:"Kilimo",
+catServices:"Huduma",
+catOthers:"Nyingine",
+featuredTitle:"Bidhaa na matangazo",
+notice:"Wauzaji wataweka bidhaa zao. Wanunuzi na wauzaji watakubaliana bei na malipo moja kwa moja.",
+item1:"Simu",
+item2:"Nguo",
+item3:"Gari",
+item4:"Nyumba",
+example:"Tangazo la mfano",
+contact:"Wasiliana na muuzaji",
 sellerTitle:"Una kitu cha kuuza?",
-sellerText:"Tangazia bidhaa zako bure.",
-sellerButton:"Anza kuuza",
-categories:["Bidhaa","Magari","Mali isiyohamishika","Kazi","Kilimo","Maduka","Huduma","Elektroniki"]
+sellerText:"Weka bidhaa zako kwenye African Market ili kupata wateja zaidi.",
+sellerButton:"Weka bidhaa",
+trustTitle:"Jinsi African Market inavyofanya kazi",
+trust1:"✓ Wauzaji wanaweka bidhaa zao.",
+trust2:"✓ Wanunuzi wanatafuta wanachohitaji.",
+trust3:"✓ African Market inawaunganisha.",
+trust4:"✓ Wanakubaliana kuhusu malipo moja kwa moja.",
+trust5:"✓ Watafuta kazi hawapaswi kulipa ili kuomba kazi.",
+footerText:"Kuunganisha Afrika kupitia biashara, kazi na huduma.",
+coming:"Sehemu hii bado inaandaliwa.",
+demo:"Hili ni tangazo la mfano. Hakuna muuzaji aliyeunganishwa.",
+add:"Uwekaji wa bidhaa bado unaandaliwa.",
+notFound:"Hakuna matokeo kwa sasa."
 }
 
 };
 
 function changeLanguage(){
 
-let lang=document.getElementById("language").value;
-
-let t=translations[lang];
+const lang=document.getElementById("language").value;
+const data=translations[lang];
 
 document.documentElement.lang=lang;
 
-document.getElementById("welcome").textContent=t.welcome;
+Object.keys(data).forEach(function(key){
 
-document.getElementById("subtitle").textContent=t.subtitle;
+const element=document.getElementById(key);
 
-document.getElementById("search").placeholder=t.search;
-
-document.getElementById("searchButton").textContent=t.searchButton;
-
-document.getElementById("categoryTitle").textContent=t.categoryTitle;
-
-document.getElementById("aboutTitle").textContent=t.aboutTitle;
-
-document.getElementById("aboutText").textContent=t.aboutText;
-
-document.getElementById("aboutText2").textContent=t.aboutText2;
-
-document.getElementById("sellerTitle").textContent=t.sellerTitle;
-
-document.getElementById("sellerText").textContent=t.sellerText;
-
-document.getElementById("sellerButton").textContent=t.sellerButton;
-
-document.querySelectorAll(".category h3").forEach((item,index)=>{
-
-item.textContent=t.categories[index];
+if(element){
+element.textContent=data[key];
+}
 
 });
+
+document.getElementById("searchInput").placeholder=data.search;
+
+for(let i=1;i<=4;i++){
+
+document.getElementById("example"+i).textContent=data.example;
+
+document.getElementById("contact"+i).textContent=data.contact;
+
+}
+
+document.getElementById("message").textContent="";
+
+}
+
+function currentLanguage(){
+
+const lang=document.getElementById("language").value;
+
+return translations[lang];
 
 }
 
 function openCategory(category){
 
-let lang=document.getElementById("language").value;
+document.getElementById("message").textContent=currentLanguage().coming;
 
-let keys=["products","cars","property","jobs","agriculture","shops","services","electronics"];
+document.getElementById("featuredTitle").scrollIntoView({behavior:"smooth"});
 
-let index=keys.indexOf(category);
+}
 
-document.getElementById("result").textContent=
+function contactSeller(){
 
-translations[lang].categories[index];
+alert(currentLanguage().demo);
+
+}
+
+function addProduct(){
+
+alert(currentLanguage().add);
 
 }
 
 function searchMarket(){
 
-let value=document.getElementById("search").value;
+const input=document.getElementById("searchInput").value.trim();
 
-let lang=document.getElementById("language").value;
+if(input===""){
+document.getElementById("searchInput").focus();
+return;
+}
 
-let messages={
-
-rw:"Ibyo washakishije: ",
-en:"You searched for: ",
-fr:"Vous avez recherché : ",
-sw:"Umetafuta: "
-
-};
-
-document.getElementById("result").textContent=
-
-messages[lang]+value;
+document.getElementById("message").textContent=currentLanguage().notFound;
 
 }
 
-function startSelling(){
-
-let lang=document.getElementById("language").value;
-
-let messages={
-
-rw:"Igice cyo gutangaza ibicuruzwa kiracyategurwa.",
-
-en:"The product listing section is coming soon.",
-
-fr:"La section de publication arrive bientôt.",
-
-sw:"Sehemu ya kutangaza bidhaa inakuja hivi karibuni."
-
-};
-
-document.getElementById("result").textContent=
-
-messages[lang];
-
-document.getElementById("result").scrollIntoView({
-
-behavior:"smooth"
-
-});
-
-}
-
-document.getElementById("search").addEventListener("keydown",function(event){
+document.getElementById("searchInput").addEventListener("keydown",function(event){
 
 if(event.key==="Enter"){
-
 searchMarket();
-
 }
 
 });
@@ -554,4 +758,5 @@ searchMarket();
 </script>
 
 </body>
+
 </html>
