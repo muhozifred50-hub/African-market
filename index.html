@@ -1191,523 +1191,605 @@ return null;
 function getLocation(question){
 
 let locations=[
+  "Kigali","Rubavu","Musanze","Huye",
+  "Rwamagana","Nyagatare","Rusizi",
+  "Karongi","Nyabihu","Burera",
+  "Gisenyi","Kampala","Nairobi",
+  "Dar es Salaam","Bujumbura",
+  "Kinshasa","Lubumbashi"
+ ];
 
-"kigali",
-"musanze",
-"rubavu",
-"huye",
-"muhanga",
-"nyagatare",
-"rusizi",
-"bugesera",
-"gasabo",
-"kicukiro",
-"nyarugenge"
+ let text=question.toLowerCase();
 
-];
+ for(let location of locations){
+  if(text.includes(location.toLowerCase())){
+   return location;
+  }
+ }
 
-for(let location of locations){
-
-if(question.includes(location)){
-
-return location;
-
+ return null;
 }
-
-}
-
-return null;
-
-}
-
 
 // ===============================
-// KUMVA ICYO UMUKILIYA ASHAKA
+// GUSHAKISHA IBICURUZWA
 // ===============================
 
-function detectCategory(question){
+function searchByLocation(question){
 
-if(
+ let location=getLocation(question);
 
-question.includes("akazi") ||
-question.includes("umukozi") ||
-question.includes("umushoferi") ||
-question.includes("job")
+ return listings.filter(item=>{
 
-){
+  let text=[
+   item.name,item.category,item.location,item.description
+  ].join(" ").toLowerCase();
 
-return "akazi";
+  let matchesText=!question || text.includes(question.toLowerCase());
+  let matchesLocation=!location ||
+   (item.location||"").toLowerCase().includes(location.toLowerCase());
 
+  return matchesText && matchesLocation;
+ });
 }
 
-if(
+// ===============================
+// GUSHAKISHA AKAZI
+// ===============================
 
-question.includes("telefone") ||
-question.includes("phone") ||
-question.includes("samsung") ||
-question.includes("iphone")
+function searchJobs(question){
 
-){
+ let location=getLocation(question);
 
-return "telefone";
+ return jobs.filter(job=>{
 
+  let text=[
+   job.title,job.location,job.requirements,job.employer
+  ].join(" ").toLowerCase();
+
+  let matchesText=!question || text.includes(question.toLowerCase());
+  let matchesLocation=!location ||
+   (job.location||"").toLowerCase().includes(location.toLowerCase());
+
+  return matchesText && matchesLocation && job.status==="Open";
+ });
 }
 
-if(
+// ===============================
+// GUSHAKISHA BYOSE
+// ===============================
 
-question.includes("inzu") ||
-question.includes("amazu") ||
-question.includes("umutungo") ||
-question.includes("house")
+function searchEverything(){
 
-){
+ let question=document.getElementById("search").value.trim().toLowerCase();
 
-return "amazu";
+ let products=searchByLocation(question);
+ let availableJobs=searchJobs(question);
 
+ let container=document.getElementById("listings");
+ container.innerHTML="";
+
+ products.forEach(item=>{
+  container.appendChild(createListingCard(item));
+ });
+
+ document.getElementById("empty").style.display=
+  products.length?"none":"block";
+
+ let jobsContainer=document.getElementById("jobsList");
+ jobsContainer.innerHTML="";
+
+ availableJobs.forEach(job=>{
+  jobsContainer.appendChild(createJobCard(job));
+ });
+
+ document.getElementById("listingsSection")
+ .scrollIntoView({behavior:"smooth"});
 }
 
-if(
+// ===============================
+// KUGARAGAZA IGICURUZWA
+// ===============================
 
-question.includes("imodoka") ||
-question.includes("toyota") ||
-question.includes("rav4") ||
-question.includes("corolla") ||
-question.includes("car")
+function createListingCard(item){
 
-){
+ let card=document.createElement("div");
+ card.className="card";
 
-return "imodoka";
+ if(item.image){
+  let image=document.createElement("img");
+  image.src=item.image;
+  image.alt=item.name;
+  image.onerror=()=>image.style.display="none";
+  card.appendChild(image);
+ }
 
+ let info=document.createElement("div");
+ info.className="card-info";
+
+ let title=document.createElement("h3");
+ title.textContent=item.name;
+
+ let price=document.createElement("p");
+ price.className="price";
+ price.textContent=item.price?
+  Number(item.price).toLocaleString()+" RWF":
+  "Igiciro ntikiramenyekana";
+
+ let place=document.createElement("p");
+ place.className="small";
+ place.textContent="📍 "+item.location+" | "+item.category;
+
+ let seller=document.createElement("p");
+ seller.className="small";
+ seller.textContent="Umucuruzi: "+item.seller;
+
+ let description=document.createElement("p");
+ description.className="small";
+ description.textContent=item.description||"";
+
+ let contact=document.createElement("button");
+ contact.className="primary full";
+ contact.textContent="Vugana n'umucuruzi";
+ contact.onclick=()=>contactSeller(item.phone);
+
+ info.append(title,price,place,seller,description,contact);
+ card.appendChild(info);
+
+ return card;
 }
 
-if(
+// ===============================
+// GUSHYIRAHO IGICURUZWA
+// ===============================
 
-question.includes("inkweto") ||
-question.includes("imyenda") ||
-question.includes("umwenda") ||
-question.includes("clothes")
+function addListing(){
 
-){
+ let seller=document.getElementById("sellerName").value.trim();
+ let name=document.getElementById("itemName").value.trim();
+ let category=document.getElementById("itemCategory").value;
+ let price=document.getElementById("itemPrice").value;
+ let location=document.getElementById("itemLocation").value.trim();
+ let phone=document.getElementById("itemPhone").value.trim();
+ let image=document.getElementById("itemImage").value.trim();
+ let description=document.getElementById("itemDescription").value.trim();
 
-return "imyenda";
+ if(!seller||!name||!location||!phone){
+  alert("Uzuza izina, aho giherereye na telefone.");
+  return;
+ }
 
+ if(price!==""&&Number(price)<0){
+  alert("Igiciro ntigishobora kuba munsi ya zero.");
+  return;
+ }
+
+ if(image&&!/^https?:\/\//i.test(image)){
+  alert("Link y'ifoto igomba gutangirana na https:// cyangwa http://");
+  return;
+ }
+
+ listings.unshift({
+  id:Date.now(),
+  seller,
+  name,
+  category,
+  price:Number(price)||0,
+  location,
+  phone,
+  image,
+  description
+ });
+
+ saveData();
+ renderListings();
+
+ [
+  "sellerName","itemName","itemPrice",
+  "itemLocation","itemPhone","itemImage","itemDescription"
+ ].forEach(id=>document.getElementById(id).value="");
+
+ alert("Itangazo ryashyizweho kuri iyi browser.");
 }
-
-if(
-
-question.includes("umuceri") ||
-question.includes("ibigori") ||
-question.includes("ubuhinzi") ||
-question.includes("imbuto") ||
-question.includes("rice")
-
-){
-
-return "ubuhinzi";
-
-}
-
-return null;
-
-}
-
 
 // ===============================
 // KUGARAGAZA IBICURUZWA
 // ===============================
 
-function showProduct(product){
+function renderListings(){
 
-let messages=
-document.getElementById("ai-messages");
+ let container=document.getElementById("listings");
+ container.innerHTML="";
 
-let card=document.createElement("div");
+ let results=listings.filter(item=>
+  selectedCategory==="All"||item.category===selectedCategory
+ );
 
-card.style.background="white";
+ results.forEach(item=>{
+  container.appendChild(createListingCard(item));
+ });
 
-card.style.color="#10391f";
-
-card.style.padding="12px";
-
-card.style.marginBottom="10px";
-
-card.style.borderRadius="12px";
-
-card.style.border="1px solid #ddd";
-
-
-let title=document.createElement("strong");
-
-title.textContent=
-product.emoji+" "+product.name;
-
-card.appendChild(title);
-
-
-let price=document.createElement("p");
-
-price.style.color="#087b20";
-
-price.style.fontWeight="bold";
-
-if(product.price>0){
-
-price.textContent=
-product.price.toLocaleString("en-US")
-+" Frw";
-
-}else{
-
-price.textContent=
-"Igiciro ntikiramenyekana";
-
+ document.getElementById("empty").style.display=
+  results.length?"none":"block";
 }
 
-card.appendChild(price);
+// ===============================
+// GUSHYIRAHO ICYICIRO
+// ===============================
 
+function filterCategory(category){
 
-let location=document.createElement("p");
+ selectedCategory=category;
 
-location.textContent=
-"📍 "+product.location;
+ if(category==="Akazi"){
+  document.getElementById("jobsSection")
+  .scrollIntoView({behavior:"smooth"});
+  return;
+ }
 
-card.appendChild(location);
+ renderListings();
 
-
-let seller=document.createElement("p");
-
-seller.textContent=
-"Umucuruzi: "+product.seller;
-
-card.appendChild(seller);
-
-
-let description=document.createElement("p");
-
-description.textContent=
-product.description;
-
-card.appendChild(description);
-
-
-let status=document.createElement("small");
-
-status.textContent=
-"Itangazo ry'igerageza";
-
-card.appendChild(status);
-
-
-messages.appendChild(card);
-
-messages.scrollTop=
-messages.scrollHeight;
-
+ document.getElementById("listingsSection")
+ .scrollIntoView({behavior:"smooth"});
 }
 
-
 // ===============================
-// UBWENGE BWO GUSHAKISHA
+// WHATSAPP
 // ===============================
 
-function askAI(question){
+function contactSeller(phone){
 
-addAIMessage(question,"ai-user");
+ let number=String(phone||"").replace(/\D/g,"");
 
-let q=question.toLowerCase().trim();
+ if(number.startsWith("0")){
+  number="250"+number.substring(1);
+ }
 
-let category=detectCategory(q);
+ if(number.length<10){
+  alert("Reba neza numero ya telefone.");
+  return;
+ }
 
-let maxPrice=getMaxPrice(q);
-
-let location=getLocation(q);
-
-
-// GUSUHUZA
-
-if(
-
-q==="muraho" ||
-q==="hello" ||
-q==="hi"
-
-){
-
-addAIMessage(
-
-"Muraho! 👋 Murakaza neza muri African Market. Ni iki mushaka?",
-
-"ai-reply"
-
-);
-
-return;
-
+ window.open("https://wa.me/"+number,"_blank");
 }
 
+// ===============================
+// GUTANGAZA AKAZI
+// ===============================
 
-// GUSHIMIRA
+function addJob(){
 
-if(
+ let employer=document.getElementById("employer").value.trim();
+ let title=document.getElementById("jobTitle").value.trim();
+ let location=document.getElementById("jobLocation").value.trim();
+ let salary=document.getElementById("jobSalary").value;
+ let phone=document.getElementById("employerPhone").value.trim();
+ let requirements=document.getElementById("jobRequirements").value.trim();
 
-q.includes("murakoze") ||
-q.includes("thank you")
+ if(!employer||!title||!location||!phone){
+  alert("Uzuza amakuru y'ingenzi y'akazi.");
+  return;
+ }
 
-){
+ jobs.unshift({
+  id:Date.now(),
+  employer,
+  title,
+  location,
+  salary:Number(salary)||0,
+  phone,
+  requirements,
+  status:"Open",
+  hired:null
+ });
 
-addAIMessage(
+ saveData();
+ renderJobs();
+ renderDashboard();
 
-"Murakoze namwe! 😊 African Market ibafasha gushaka ibyo mukeneye.",
-
-"ai-reply"
-
-);
-
-return;
-
+ alert("Itangazo ry'akazi ryashyizweho.");
 }
 
+// ===============================
+// KUGARAGAZA AKAZI
+// ===============================
 
-// IYO ATAMENYE ICYO USHAKA
+function createJobCard(job){
 
-if(!category){
+ let box=document.createElement("div");
+ box.className="form-box";
 
-addAIMessage(
+ let title=document.createElement("h3");
+ title.textContent=job.title;
 
-"Ni ikihe gicuruzwa cyangwa serivisi ushaka? Ushobora kwandika izina, aho ushaka kugishakira n'igiciro.",
+ let details=document.createElement("p");
+ details.textContent=job.employer+" | "+job.location;
 
-"ai-reply"
+ let salary=document.createElement("p");
+ salary.className="price";
+ salary.textContent=job.salary?
+  Number(job.salary).toLocaleString()+" RWF":
+  "Umushahara urumvikanwaho";
 
-);
+ let requirements=document.createElement("p");
+ requirements.className="small";
+ requirements.textContent=job.requirements||"";
 
-return;
+ let apply=document.createElement("button");
+ apply.className="primary full";
+ apply.textContent="Saba aka kazi";
+ apply.onclick=()=>applyJob(job.id);
 
+ box.append(title,details,salary,requirements,apply);
+
+ return box;
 }
 
+function renderJobs(){
 
-// ===============================
-// GUSHAKISHA MU BUBIKO
-// ===============================
+ let container=document.getElementById("jobsList");
+ container.innerHTML="";
 
-let results=products.filter(function(product){
-
-let matchesCategory=
-product.category===category;
-
-let matchesPrice=
-
-maxPrice===null ||
-
-(
-
-product.price>0 &&
-
-product.price<=maxPrice
-
-);
-
-let matchesLocation=
-
-location===null ||
-
-product.location.toLowerCase()
-===location;
-
-return (
-
-matchesCategory &&
-
-matchesPrice &&
-
-matchesLocation
-
-);
-
-});
-
-
-// ===============================
-// GUSHAKISHA IZINA RYIHARIYE
-// ===============================
-
-let keywords=[
-
-"samsung",
-"iphone",
-"toyota",
-"rav4",
-"corolla",
-"umuceri",
-"inkweto"
-
-];
-
-for(let keyword of keywords){
-
-if(q.includes(keyword)){
-
-results=results.filter(
-
-function(product){
-
-return (
-
-product.name.toLowerCase()
-.includes(keyword)
-
-);
-
+ jobs.filter(job=>job.status==="Open").forEach(job=>{
+  container.appendChild(createJobCard(job));
+ });
 }
 
-);
+// ===============================
+// GUSABA AKAZI
+// ===============================
 
+function applyJob(jobId){
+
+ let job=jobs.find(j=>j.id===jobId);
+
+ if(!job||job.status!=="Open")return;
+
+ let name=prompt("Andika amazina yawe:");
+ if(!name||!name.trim())return;
+
+ let phone=prompt("Andika numero ya telefone:");
+ if(!phone||!phone.trim())return;
+
+ let experience=prompt("Sobanura ubunararibonye bwawe:");
+
+ applications.push({
+  id:Date.now(),
+  jobId,
+  name:name.trim(),
+  phone:phone.trim(),
+  experience:experience||"",
+  status:"Pending"
+ });
+
+ saveData();
+ renderDashboard();
+
+ alert("Ubusabe bwawe bwakiriwe.");
 }
 
+// ===============================
+// DASHBOARD Y'UMUKORESHA
+// ===============================
+
+function renderDashboard(){
+
+ let dashboard=document.getElementById("dashboard");
+ let applicationBox=document.getElementById("applicationsList");
+
+ dashboard.innerHTML="";
+ applicationBox.innerHTML="";
+
+ jobs.forEach(job=>{
+
+  let box=document.createElement("div");
+  box.className="form-box";
+
+  let title=document.createElement("h3");
+  title.textContent=job.title+" - "+job.employer;
+
+  let status=document.createElement("p");
+  status.textContent=job.status==="Open"?
+   "Akazi karafunguye":"Akazi karafunzwe";
+
+  let candidates=applications.filter(a=>a.jobId===job.id);
+
+  let count=document.createElement("p");
+  count.textContent="Abasabye akazi: "+candidates.length;
+
+  box.append(title,status,count);
+
+  candidates.forEach(candidate=>{
+
+   let applicant=document.createElement("div");
+   applicant.className="notice";
+
+   let info=document.createElement("p");
+   info.textContent=candidate.name+" | "+candidate.phone+
+    " | "+candidate.experience;
+
+   let hire=document.createElement("button");
+   hire.className="primary";
+   hire.textContent="Hitamo uyu mukozi";
+
+   hire.onclick=()=>{
+    if(!confirm("Urashaka guhitamo uyu mukozi?"))return;
+
+    job.hired=candidate.name;
+    job.status="Closed";
+    candidate.status="Hired";
+
+    saveData();
+    renderJobs();
+    renderDashboard();
+   };
+
+   let reject=document.createElement("button");
+   reject.className="danger";
+   reject.textContent="Wanga ubusabe";
+
+   reject.onclick=()=>{
+    candidate.status="Rejected";
+    saveData();
+    renderDashboard();
+   };
+
+   applicant.append(info,hire,reject);
+   box.appendChild(applicant);
+  });
+
+  let remove=document.createElement("button");
+  remove.className="danger";
+  remove.textContent="Kuraho itangazo";
+
+  remove.onclick=()=>{
+   if(!confirm("Urashaka gukuraho iri tangazo?"))return;
+
+   jobs=jobs.filter(j=>j.id!==job.id);
+   applications=applications.filter(a=>a.jobId!==job.id);
+
+   saveData();
+   renderJobs();
+   renderDashboard();
+  };
+
+  let reopen=document.createElement("button");
+  reopen.className="secondary";
+  reopen.textContent="Ongera ufungure akazi";
+
+  reopen.onclick=()=>{
+   job.status="Open";
+   job.hired=null;
+   saveData();
+   renderJobs();
+   renderDashboard();
+  };
+
+  box.append(remove,reopen);
+  dashboard.appendChild(box);
+ });
+
+ applications.forEach(a=>{
+  if(a.status==="Hired"||a.status==="Rejected"){
+   let p=document.createElement("p");
+   p.textContent=a.name+" - "+a.status;
+   applicationBox.appendChild(p);
+  }
+ });
 }
 
-
 // ===============================
-// IYO ATAKIBONYE
+// AFRICAN MARKET AI - DEMO
 // ===============================
 
-if(results.length===0){
+function toggleAI(){
 
-addAIMessage(
+ let box=document.getElementById("aiBox");
 
-"Mbabarira, nta gicuruzwa gihuye n'ibyo ushaka mu bubiko bw'igerageza. Gerageza guhindura igiciro cyangwa aho ushakira.",
-
-"ai-reply"
-
-);
-
-return;
-
+ box.style.display=box.style.display==="flex"?"none":"flex";
 }
 
+function aiMessage(message,type){
 
-// ===============================
-// IYO AKIBONYE
-// ===============================
+ let container=document.getElementById("aiMessages");
+ let div=document.createElement("div");
 
-addAIMessage(
+ div.className="ai-msg "+(type==="user"?"ai-user":"");
+ div.textContent=message;
 
-"Nabonye amatangazo y'igerageza agera kuri "+
-
-results.length+
-
-". Dore ibisubizo:",
-
-"ai-reply"
-
-);
-
-
-results.forEach(function(product){
-
-showProduct(product);
-
-});
-
-
-addAIMessage(
-
-"Ibi ni ibicuruzwa by'igerageza gusa, si amatangazo y'abacuruzi nyabo.",
-
-"ai-reply"
-
-);
-
+ container.appendChild(div);
+ container.scrollTop=container.scrollHeight;
 }
-
-
-// ===============================
-// KOHEREZA UBUTUMWA MURI AI
-// ===============================
 
 function sendAI(){
 
-let input=
-document.getElementById("ai-input");
+ let input=document.getElementById("aiInput");
+ let question=input.value.trim().toLowerCase();
 
-let question=input.value.trim();
+ if(!question)return;
 
-if(question===""){
+ aiMessage(input.value,"user");
+ input.value="";
 
-input.focus();
+ let products=searchByLocation(question);
+ let availableJobs=searchJobs(question);
 
-return;
+ let response="Dore ibyo nabonye:";
 
+ products.forEach(item=>{
+  response+="\n🛍️ "+item.name+" - "+item.location+
+   " - "+(item.price?item.price+" RWF":"Igiciro ntikiramenyekana");
+ });
+
+ availableJobs.forEach(job=>{
+  response+="\n💼 "+job.title+" - "+job.location;
+ });
+
+ if(!products.length&&!availableJobs.length){
+  response="Nta matangazo ahuye n'ibyo ushaka nabonye. Gerageza andi magambo.";
+ }
+
+ aiMessage(response);
 }
-
-askAI(question);
-
-input.value="";
-
-input.focus();
-
-}
-
 
 // ===============================
-// KOHEREZA UKORESHEJE ENTER
+// GUHINDURA URURIMI
 // ===============================
 
-document.getElementById("ai-input")
-.addEventListener("keydown",function(event){
+const languageData={
 
-if(event.key==="Enter"){
+ rw:{
+  welcome:"Isoko rya Afurika",
+  description:"Huza abaguzi n'abacuruzi. Shaka ibicuruzwa, imodoka, amazu, akazi na serivisi ahantu hamwe.",
+  search:"Shakisha hano..."
+ },
 
-event.preventDefault();
+ en:{
+  welcome:"Africa's Marketplace",
+  description:"Connect buyers and sellers. Find products, cars, property, jobs and services in one place.",
+  search:"Search here..."
+ },
 
-sendAI();
+ fr:{
+  welcome:"Le marché de l'Afrique",
+  description:"Connectez acheteurs et vendeurs. Trouvez des produits, voitures, maisons, emplois et services.",
+  search:"Rechercher ici..."
+ },
 
+ sw:{
+  welcome:"Soko la Afrika",
+  description:"Unganisha wanunuzi na wauzaji. Tafuta bidhaa, magari, nyumba, kazi na huduma.",
+  search:"Tafuta hapa..."
+ }
+};
+
+function changeLanguage(){
+
+ let lang=document.getElementById("language").value;
+ let data=languageData[lang];
+
+ document.documentElement.lang=lang;
+ document.getElementById("welcome").textContent=data.welcome;
+ document.getElementById("description").textContent=data.description;
+ document.getElementById("search").placeholder=data.search;
 }
 
+// ===============================
+// GUTANGIZA URUBUGA
+// ===============================
+
+document.getElementById("search").addEventListener("keydown",event=>{
+ if(event.key==="Enter")searchEverything();
 });
-/* KUNOZA HOMEPAGE KURI TELEFONE */
 
-@media(max-width:767px){
+document.getElementById("aiInput").addEventListener("keydown",event=>{
+ if(event.key==="Enter")sendAI();
+});
 
-.logo-area{
-padding:15px 10px;
-}
+renderListings();
+renderJobs();
+renderDashboard();
 
-.logo-area img{
-width:85%;
-max-width:270px;
-height:auto;
-display:block;
-margin:auto;
-}
-
-.hero{
-padding:28px 20px 65px;
-border-radius:0 0 25px 25px;
-}
-
-.hero h1{
-font-size:28px;
-}
-
-.hero p{
-font-size:16px;
-line-height:1.6;
-}
-
-.search{
-margin-top:20px;
-}
-
-.ai-button{
-right:12px;
-bottom:12px;
-padding:12px 18px;
-font-size:15px;
-}
- 
-}
 </script>
 
 </body>
-
 </html>
