@@ -1632,52 +1632,33 @@ applicationBox.innerHTML="";
   applicationBox.appendChild(p);
  });
 }
-
+ 
 // =================================
 // 13. GUSHAKISHA BYOSE
 // =================================
 
-function searchEverything(question){
+function searchByLocation(question){
 
- const query=(question||
-  document.getElementById("searchInput").value)
-  .trim();
+ const text=(question||"").toLowerCase().trim();
 
- const productResults=searchByLocation(query);
- const jobResults=searchJobs(query);
+ return listings.filter(item=>{
 
- selectedCategory="All";
+  const searchable=[
+   item.name,
+   item.category,
+   item.location,
+   item.seller,
+   item.description
+  ].join(" ").toLowerCase();
 
- const container=document.getElementById("listings");
- container.innerHTML="";
+  if(!text) return true;
 
- productResults.forEach(item=>{
-  container.appendChild(createListingCard(item));
+  return searchable.includes(text) ||
+   text.split(/\s+/).some(word=>
+    word.length>2 && searchable.includes(word)
+   );
+
  });
-
- const empty=document.getElementById("empty");
-
-if(empty){
- empty.classList.toggle("hidden",productResults.length>0);
-}
-
- const jobsContainer=document.getElementById("jobsList");
- jobsContainer.innerHTML="";
-
- jobResults.forEach(job=>{
-  jobsContainer.appendChild(createJobCard(job));
- });
-
- const message=document.getElementById("message");
-
-if(message){
- message.textContent=
-  "Ibicuruzwa: "+productResults.length+
-  " | Imirimo: "+jobResults.length;
-}
-
- document.getElementById("listingsSection")
- .scrollIntoView({behavior:"smooth"});
 }
 
 // =================================
