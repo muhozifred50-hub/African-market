@@ -1411,7 +1411,10 @@ function createJobCard(job){
 function renderJobs(){
 
  const container=document.getElementById("jobsList");
- container.innerHTML="";
+
+if(!container) return;
+
+container.innerHTML="";
 
  const openJobs=jobs.filter(job=>job.status==="Open");
 
