@@ -1190,7 +1190,7 @@ return null;
 
 function getLocation(question){
 
-let locations=[
+ const locations=[
   "Kigali","Rubavu","Musanze","Huye",
   "Rwamagana","Nyagatare","Rusizi",
   "Karongi","Nyabihu","Burera",
@@ -1199,162 +1199,169 @@ let locations=[
   "Kinshasa","Lubumbashi"
  ];
 
- let text=question.toLowerCase();
+ const text=question.toLowerCase();
 
- for(let location of locations){
-  if(text.includes(location.toLowerCase())){
-   return location;
-  }
- }
-
- return null;
+ return locations.find(location=>
+  text.includes(location.toLowerCase())
+ ) || null;
 }
 
-// ===============================
-// GUSHAKISHA IBICURUZWA
-// ===============================
+// =================================
+// 3. GUSHAKISHA IBICURUZWA
+// =================================
 
 function searchByLocation(question){
 
- let location=getLocation(question);
+ const text=question.toLowerCase().trim();
+ const location=getLocation(text);
 
  return listings.filter(item=>{
 
-  let text=[
-   item.name,item.category,item.location,item.description
+  const searchable=[
+   item.name,item.category,item.location,
+   item.description,item.seller
   ].join(" ").toLowerCase();
 
-  let matchesText=!question || text.includes(question.toLowerCase());
-  let matchesLocation=!location ||
-   (item.location||"").toLowerCase().includes(location.toLowerCase());
+  const matchesText=!text ||
+   searchable.includes(text) ||
+   searchable.split(" ").some(word=>
+    word.length>2 && text.includes(word)
+   );
+
+  const matchesLocation=!location ||
+   (item.location||"").toLowerCase()
+   .includes(location.toLowerCase());
 
   return matchesText && matchesLocation;
  });
 }
 
-// ===============================
-// GUSHAKISHA AKAZI
-// ===============================
+// =================================
+// 4. GUSHAKISHA AKAZI
+// =================================
 
 function searchJobs(question){
 
- let location=getLocation(question);
+ const text=question.toLowerCase().trim();
+ const location=getLocation(text);
 
  return jobs.filter(job=>{
 
-  let text=[
-   job.title,job.location,job.requirements,job.employer
+  const searchable=[
+   job.title,job.location,
+   job.requirements,job.employer
   ].join(" ").toLowerCase();
 
-  let matchesText=!question || text.includes(question.toLowerCase());
-  let matchesLocation=!location ||
-   (job.location||"").toLowerCase().includes(location.toLowerCase());
+  const matchesText=!text ||
+   searchable.includes(text) ||
+   searchable.split(" ").some(word=>
+    word.length>2 && text.includes(word)
+   );
 
-  return matchesText && matchesLocation && job.status==="Open";
+  const matchesLocation=!location ||
+   (job.location||"").toLowerCase()
+   .includes(location.toLowerCase());
+
+  return matchesText &&
+   matchesLocation &&
+   job.status==="Open";
  });
 }
 
-// ===============================
-// GUSHAKISHA BYOSE
-// ===============================
-
-function searchEverything(){
-
- let question=document.getElementById("search").value.trim().toLowerCase();
-
- let products=searchByLocation(question);
- let availableJobs=searchJobs(question);
-
- let container=document.getElementById("listings");
- container.innerHTML="";
-
- products.forEach(item=>{
-  container.appendChild(createListingCard(item));
- });
-
- document.getElementById("empty").style.display=
-  products.length?"none":"block";
-
- let jobsContainer=document.getElementById("jobsList");
- jobsContainer.innerHTML="";
-
- availableJobs.forEach(job=>{
-  jobsContainer.appendChild(createJobCard(job));
- });
-
- document.getElementById("listingsSection")
- .scrollIntoView({behavior:"smooth"});
-}
-
-// ===============================
-// KUGARAGAZA IGICURUZWA
-// ===============================
+// =================================
+// 5. KUGARAGAZA IGICURUZWA
+// =================================
 
 function createListingCard(item){
 
- let card=document.createElement("div");
+ const card=document.createElement("div");
  card.className="card";
 
+ const photo=document.createElement("div");
+ photo.className="card-photo";
+
  if(item.image){
-  let image=document.createElement("img");
-  image.src=item.image;
-  image.alt=item.name;
-  image.onerror=()=>image.style.display="none";
-  card.appendChild(image);
+  const img=document.createElement("img");
+  img.src=item.image;
+  img.alt=item.name;
+  img.onerror=()=>img.remove();
+  photo.appendChild(img);
+ }else{
+  photo.textContent="🛍️";
  }
 
- let info=document.createElement("div");
+ const info=document.createElement("div");
  info.className="card-info";
 
- let title=document.createElement("h3");
+ const title=document.createElement("h3");
  title.textContent=item.name;
 
- let price=document.createElement("p");
+ const price=document.createElement("p");
  price.className="price";
  price.textContent=item.price?
   Number(item.price).toLocaleString()+" RWF":
   "Igiciro ntikiramenyekana";
 
- let place=document.createElement("p");
- place.className="small";
- place.textContent="📍 "+item.location+" | "+item.category;
+ const place=document.createElement("p");
+ place.textContent="📍 "+(item.location||"Ntabwo hazwi");
 
- let seller=document.createElement("p");
- seller.className="small";
- seller.textContent="Umucuruzi: "+item.seller;
+ const seller=document.createElement("p");
+ seller.textContent="Umucuruzi: "+(item.seller||"");
 
- let description=document.createElement("p");
- description.className="small";
+ const description=document.createElement("p");
  description.textContent=item.description||"";
 
- let contact=document.createElement("button");
- contact.className="primary full";
+ const contact=document.createElement("button");
+ contact.className="contact full";
  contact.textContent="Vugana n'umucuruzi";
  contact.onclick=()=>contactSeller(item.phone);
 
  info.append(title,price,place,seller,description,contact);
- card.appendChild(info);
+ card.append(photo,info);
 
  return card;
 }
 
-// ===============================
-// GUSHYIRAHO IGICURUZWA
-// ===============================
+// =================================
+// 6. KUGARAGAZA IBICURUZWA
+// =================================
+
+function renderListings(){
+
+ const container=document.getElementById("listings");
+ container.innerHTML="";
+
+ const results=listings.filter(item=>
+  selectedCategory==="All" ||
+  item.category===selectedCategory
+ );
+
+ results.forEach(item=>{
+  container.appendChild(createListingCard(item));
+ });
+
+ document.getElementById("empty").classList.toggle(
+  "hidden",results.length>0
+ );
+}
+
+// =================================
+// 7. GUSHYIRAHO IGICURUZWA
+// =================================
 
 function addListing(){
 
- let seller=document.getElementById("sellerName").value.trim();
- let name=document.getElementById("itemName").value.trim();
- let category=document.getElementById("itemCategory").value;
- let price=document.getElementById("itemPrice").value;
- let location=document.getElementById("itemLocation").value.trim();
- let phone=document.getElementById("itemPhone").value.trim();
- let image=document.getElementById("itemImage").value.trim();
- let description=document.getElementById("itemDescription").value.trim();
+ const seller=document.getElementById("sellerName").value.trim();
+ const name=document.getElementById("itemName").value.trim();
+ const category=document.getElementById("itemCategory").value;
+ const price=document.getElementById("itemPrice").value;
+ const location=document.getElementById("itemLocation").value.trim();
+ const phone=document.getElementById("itemPhone").value.trim();
+ const image=document.getElementById("itemImage").value.trim();
+ const description=document.getElementById("itemDescription").value.trim();
 
  if(!seller||!name||!location||!phone){
-  alert("Uzuza izina, aho giherereye na telefone.");
+  alert("Uzuza izina, igicuruzwa, aho giherereye na telefone.");
   return;
  }
 
@@ -1364,7 +1371,7 @@ function addListing(){
  }
 
  if(image&&!/^https?:\/\//i.test(image)){
-  alert("Link y'ifoto igomba gutangirana na https:// cyangwa http://");
+  alert("Link y'ifoto igomba gutangirana na http:// cyangwa https://");
   return;
  }
 
@@ -1381,60 +1388,23 @@ function addListing(){
  });
 
  saveData();
+ selectedCategory="All";
  renderListings();
 
  [
   "sellerName","itemName","itemPrice",
-  "itemLocation","itemPhone","itemImage","itemDescription"
- ].forEach(id=>document.getElementById(id).value="");
-
- alert("Itangazo ryashyizweho kuri iyi browser.");
-}
-
-// ===============================
-// KUGARAGAZA IBICURUZWA
-// ===============================
-
-function renderListings(){
-
- let container=document.getElementById("listings");
- container.innerHTML="";
-
- let results=listings.filter(item=>
-  selectedCategory==="All"||item.category===selectedCategory
- );
-
- results.forEach(item=>{
-  container.appendChild(createListingCard(item));
+  "itemLocation","itemPhone","itemImage",
+  "itemDescription"
+ ].forEach(id=>{
+  document.getElementById(id).value="";
  });
 
- document.getElementById("empty").style.display=
-  results.length?"none":"block";
+ alert("Igicuruzwa cyashyizweho muri iyi browser.");
 }
 
-// ===============================
-// GUSHYIRAHO ICYICIRO
-// ===============================
-
-function filterCategory(category){
-
- selectedCategory=category;
-
- if(category==="Akazi"){
-  document.getElementById("jobsSection")
-  .scrollIntoView({behavior:"smooth"});
-  return;
- }
-
- renderListings();
-
- document.getElementById("listingsSection")
- .scrollIntoView({behavior:"smooth"});
-}
-
-// ===============================
-// WHATSAPP
-// ===============================
+// =================================
+// 8. WHATSAPP
+// =================================
 
 function contactSeller(phone){
 
@@ -1445,25 +1415,81 @@ function contactSeller(phone){
  }
 
  if(number.length<10){
-  alert("Reba neza numero ya telefone.");
+  alert("Numero ya telefone ntuzuye.");
   return;
  }
 
- window.open("https://wa.me/"+number,"_blank");
+ window.open(
+  "https://wa.me/"+number,
+  "_blank"
+ );
 }
 
-// ===============================
-// GUTANGAZA AKAZI
-// ===============================
+// =================================
+// 9. KUGARAGAZA AKAZI
+// =================================
+
+function createJobCard(job){
+
+ const box=document.createElement("div");
+ box.className="form-box";
+
+ const title=document.createElement("h3");
+ title.textContent=job.title;
+
+ const employer=document.createElement("p");
+ employer.textContent="Umukoresha: "+job.employer;
+
+ const location=document.createElement("p");
+ location.textContent="📍 "+job.location;
+
+ const salary=document.createElement("p");
+ salary.className="price";
+ salary.textContent=job.salary?
+  Number(job.salary).toLocaleString()+" RWF":
+  "Umushahara urumvikanwaho";
+
+ const requirements=document.createElement("p");
+ requirements.textContent=job.requirements||"";
+
+ const apply=document.createElement("button");
+ apply.className="primary full";
+ apply.textContent="Saba aka kazi";
+ apply.onclick=()=>applyJob(job.id);
+
+ box.append(title,employer,location,salary,requirements,apply);
+
+ return box;
+}
+
+function renderJobs(){
+
+ const container=document.getElementById("jobsList");
+ container.innerHTML="";
+
+ const openJobs=jobs.filter(job=>job.status==="Open");
+
+ openJobs.forEach(job=>{
+  container.appendChild(createJobCard(job));
+ });
+
+ document.getElementById("noJobs").classList.toggle(
+  "hidden",openJobs.length>0
+ );
+}
+
+// =================================
+// 10. GUTANGAZA AKAZI
+// =================================
 
 function addJob(){
 
- let employer=document.getElementById("employer").value.trim();
- let title=document.getElementById("jobTitle").value.trim();
- let location=document.getElementById("jobLocation").value.trim();
- let salary=document.getElementById("jobSalary").value;
- let phone=document.getElementById("employerPhone").value.trim();
- let requirements=document.getElementById("jobRequirements").value.trim();
+ const employer=document.getElementById("employer").value.trim();
+ const title=document.getElementById("jobTitle").value.trim();
+ const location=document.getElementById("jobLocation").value.trim();
+ const salary=document.getElementById("jobSalary").value;
+ const phone=document.getElementById("employerPhone").value.trim();
+ const requirements=document.getElementById("jobRequirements").value.trim();
 
  if(!employer||!title||!location||!phone){
   alert("Uzuza amakuru y'ingenzi y'akazi.");
@@ -1486,78 +1512,43 @@ function addJob(){
  renderJobs();
  renderDashboard();
 
+ [
+  "employer","jobTitle","jobLocation",
+  "jobSalary","employerPhone","jobRequirements"
+ ].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+
  alert("Itangazo ry'akazi ryashyizweho.");
 }
 
-// ===============================
-// KUGARAGAZA AKAZI
-// ===============================
-
-function createJobCard(job){
-
- let box=document.createElement("div");
- box.className="form-box";
-
- let title=document.createElement("h3");
- title.textContent=job.title;
-
- let details=document.createElement("p");
- details.textContent=job.employer+" | "+job.location;
-
- let salary=document.createElement("p");
- salary.className="price";
- salary.textContent=job.salary?
-  Number(job.salary).toLocaleString()+" RWF":
-  "Umushahara urumvikanwaho";
-
- let requirements=document.createElement("p");
- requirements.className="small";
- requirements.textContent=job.requirements||"";
-
- let apply=document.createElement("button");
- apply.className="primary full";
- apply.textContent="Saba aka kazi";
- apply.onclick=()=>applyJob(job.id);
-
- box.append(title,details,salary,requirements,apply);
-
- return box;
-}
-
-function renderJobs(){
-
- let container=document.getElementById("jobsList");
- container.innerHTML="";
-
- jobs.filter(job=>job.status==="Open").forEach(job=>{
-  container.appendChild(createJobCard(job));
- });
-}
-
-// ===============================
-// GUSABA AKAZI
-// ===============================
+// =================================
+// 11. GUSABA AKAZI
+// =================================
 
 function applyJob(jobId){
 
- let job=jobs.find(j=>j.id===jobId);
+ const job=jobs.find(item=>item.id===jobId);
 
- if(!job||job.status!=="Open")return;
+ if(!job||job.status!=="Open"){
+  alert("Iri tangazo ntirikiriho.");
+  return;
+ }
 
- let name=prompt("Andika amazina yawe:");
+ const name=prompt("Andika amazina yawe:");
  if(!name||!name.trim())return;
 
- let phone=prompt("Andika numero ya telefone:");
+ const phone=prompt("Andika numero ya telefone:");
  if(!phone||!phone.trim())return;
 
- let experience=prompt("Sobanura ubunararibonye bwawe:");
+ const experience=prompt("Sobanura ubunararibonye bwawe:")||"";
 
  applications.push({
   id:Date.now(),
   jobId,
   name:name.trim(),
   phone:phone.trim(),
-  experience:experience||"",
+  experience,
   status:"Pending"
  });
 
@@ -1567,92 +1558,100 @@ function applyJob(jobId){
  alert("Ubusabe bwawe bwakiriwe.");
 }
 
-// ===============================
-// DASHBOARD Y'UMUKORESHA
-// ===============================
+// =================================
+// 12. UBUYOBOZI BW'AKAZI
+// =================================
 
 function renderDashboard(){
 
- let dashboard=document.getElementById("dashboard");
- let applicationBox=document.getElementById("applicationsList");
+ const dashboard=document.getElementById("dashboard");
+ const applicationBox=document.getElementById("applicationsList");
 
  dashboard.innerHTML="";
  applicationBox.innerHTML="";
 
  jobs.forEach(job=>{
 
-  let box=document.createElement("div");
+  const box=document.createElement("div");
   box.className="form-box";
 
-  let title=document.createElement("h3");
+  const title=document.createElement("h3");
   title.textContent=job.title+" - "+job.employer;
 
-  let status=document.createElement("p");
+  const status=document.createElement("p");
   status.textContent=job.status==="Open"?
    "Akazi karafunguye":"Akazi karafunzwe";
 
-  let candidates=applications.filter(a=>a.jobId===job.id);
+  const candidates=applications.filter(a=>a.jobId===job.id);
 
-  let count=document.createElement("p");
+  const count=document.createElement("p");
   count.textContent="Abasabye akazi: "+candidates.length;
 
   box.append(title,status,count);
 
   candidates.forEach(candidate=>{
 
-   let applicant=document.createElement("div");
+   const applicant=document.createElement("div");
    applicant.className="notice";
 
-   let info=document.createElement("p");
-   info.textContent=candidate.name+" | "+candidate.phone+
-    " | "+candidate.experience;
+   const info=document.createElement("p");
+   info.textContent=
+    candidate.name+" | "+candidate.phone+
+    " | "+candidate.experience+
+    " | "+candidate.status;
 
-   let hire=document.createElement("button");
-   hire.className="primary";
-   hire.textContent="Hitamo uyu mukozi";
+   applicant.appendChild(info);
 
-   hire.onclick=()=>{
-    if(!confirm("Urashaka guhitamo uyu mukozi?"))return;
+   if(candidate.status==="Pending"){
 
-    job.hired=candidate.name;
-    job.status="Closed";
-    candidate.status="Hired";
+    const hire=document.createElement("button");
+    hire.className="primary";
+    hire.textContent="Hitamo uyu mukozi";
 
-    saveData();
-    renderJobs();
-    renderDashboard();
-   };
+    hire.onclick=()=>{
+     if(!confirm("Urashaka guhitamo uyu mukozi?"))return;
 
-   let reject=document.createElement("button");
-   reject.className="danger";
-   reject.textContent="Wanga ubusabe";
+     job.hired=candidate.name;
+     job.status="Closed";
+     candidate.status="Hired";
 
-   reject.onclick=()=>{
-    candidate.status="Rejected";
-    saveData();
-    renderDashboard();
-   };
+     saveData();
+     renderJobs();
+     renderDashboard();
+    };
 
-   applicant.append(info,hire,reject);
+    const reject=document.createElement("button");
+    reject.className="danger";
+    reject.textContent="Wanga ubusabe";
+
+    reject.onclick=()=>{
+     candidate.status="Rejected";
+     saveData();
+     renderDashboard();
+    };
+
+    applicant.append(hire,reject);
+   }
+
    box.appendChild(applicant);
   });
 
-  let remove=document.createElement("button");
+  const remove=document.createElement("button");
   remove.className="danger";
   remove.textContent="Kuraho itangazo";
 
   remove.onclick=()=>{
    if(!confirm("Urashaka gukuraho iri tangazo?"))return;
 
-   jobs=jobs.filter(j=>j.id!==job.id);
-   applications=applications.filter(a=>a.jobId!==job.id);
+   jobs=jobs.filter(item=>item.id!==job.id);
+   applications=applications.filter(item=>item.jobId!==job.id);
 
    saveData();
    renderJobs();
    renderDashboard();
   };
 
-  let reopen=document.createElement("button");
+  const reopen=document.createElement("button");
   reopen.className="secondary";
   reopen.textContent="Ongera ufungure akazi";
 
@@ -1668,122 +1667,237 @@ function renderDashboard(){
   dashboard.appendChild(box);
  });
 
- applications.forEach(a=>{
-  if(a.status==="Hired"||a.status==="Rejected"){
-   let p=document.createElement("p");
-   p.textContent=a.name+" - "+a.status;
-   applicationBox.appendChild(p);
-  }
+ applications.forEach(candidate=>{
+  const p=document.createElement("p");
+  p.textContent=candidate.name+" - "+candidate.status;
+  applicationBox.appendChild(p);
  });
 }
 
-// ===============================
-// AFRICAN MARKET AI - DEMO
-// ===============================
+// =================================
+// 13. GUSHAKISHA BYOSE
+// =================================
+
+function searchEverything(question){
+
+ const query=(question||
+  document.getElementById("searchInput").value)
+  .trim();
+
+ const productResults=searchByLocation(query);
+ const jobResults=searchJobs(query);
+
+ selectedCategory="All";
+
+ const container=document.getElementById("listings");
+ container.innerHTML="";
+
+ productResults.forEach(item=>{
+  container.appendChild(createListingCard(item));
+ });
+
+ document.getElementById("empty").classList.toggle(
+  "hidden",productResults.length>0
+ );
+
+ const jobsContainer=document.getElementById("jobsList");
+ jobsContainer.innerHTML="";
+
+ jobResults.forEach(job=>{
+  jobsContainer.appendChild(createJobCard(job));
+ });
+
+ document.getElementById("message").textContent=
+  "Ibicuruzwa: "+productResults.length+
+  " | Imirimo: "+jobResults.length;
+
+ document.getElementById("listingsSection")
+ .scrollIntoView({behavior:"smooth"});
+}
+
+// =================================
+// 14. AI Y'IGERAGEZA
+// =================================
 
 function toggleAI(){
 
- let box=document.getElementById("aiBox");
+ const box=document.getElementById("ai-chat");
 
- box.style.display=box.style.display==="flex"?"none":"flex";
+ box.style.display=
+  box.style.display==="flex"?"none":"flex";
+
+ if(box.style.display==="flex"){
+  document.getElementById("ai-input").focus();
+ }
 }
 
-function aiMessage(message,type){
+function addAIMessage(text,type){
 
- let container=document.getElementById("aiMessages");
- let div=document.createElement("div");
+ const messages=document.getElementById("ai-messages");
+ const message=document.createElement("div");
 
- div.className="ai-msg "+(type==="user"?"ai-user":"");
- div.textContent=message;
+ message.className=type==="user"?"ai-user":"ai-reply";
+ message.textContent=text;
 
- container.appendChild(div);
- container.scrollTop=container.scrollHeight;
+ messages.appendChild(message);
+ messages.scrollTop=messages.scrollHeight;
 }
 
 function sendAI(){
 
- let input=document.getElementById("aiInput");
- let question=input.value.trim().toLowerCase();
+ const input=document.getElementById("ai-input");
+ const question=input.value.trim();
 
  if(!question)return;
 
- aiMessage(input.value,"user");
+ addAIMessage(question,"user");
  input.value="";
 
- let products=searchByLocation(question);
- let availableJobs=searchJobs(question);
+ const productResults=searchByLocation(question);
+ const jobResults=searchJobs(question);
 
- let response="Dore ibyo nabonye:";
+ let response="Dore amatangazo nabonye:";
 
- products.forEach(item=>{
-  response+="\n🛍️ "+item.name+" - "+item.location+
-   " - "+(item.price?item.price+" RWF":"Igiciro ntikiramenyekana");
+ productResults.forEach(item=>{
+  response+="\n🛍️ "+item.name+
+   " | "+item.location+
+   " | "+(item.price?
+   Number(item.price).toLocaleString()+" RWF":
+   "Igiciro ntikiramenyekana");
  });
 
- availableJobs.forEach(job=>{
-  response+="\n💼 "+job.title+" - "+job.location;
+ jobResults.forEach(job=>{
+  response+="\n💼 "+job.title+
+   " | "+job.location;
  });
 
- if(!products.length&&!availableJobs.length){
-  response="Nta matangazo ahuye n'ibyo ushaka nabonye. Gerageza andi magambo.";
+ if(!productResults.length&&!jobResults.length){
+  response=
+   "Nta matangazo ahuye n'ibyo ushaka nabonye. Gerageza andi magambo cyangwa ahandi hantu.";
  }
 
- aiMessage(response);
+ addAIMessage(response,"reply");
 }
 
-// ===============================
-// GUHINDURA URURIMI
-// ===============================
+// =================================
+// 15. GUHINDURA URURIMI
+// =================================
 
 const languageData={
 
  rw:{
   welcome:"Isoko rya Afurika",
-  description:"Huza abaguzi n'abacuruzi. Shaka ibicuruzwa, imodoka, amazu, akazi na serivisi ahantu hamwe.",
+  description:"Huza abacuruzi n'abaguzi. Shaka ibicuruzwa, akazi, imodoka, imitungo na serivisi ahantu hamwe.",
   search:"Shakisha hano..."
  },
 
  en:{
   welcome:"Africa's Marketplace",
-  description:"Connect buyers and sellers. Find products, cars, property, jobs and services in one place.",
+  description:"Connect buyers and sellers. Find products, jobs, cars, property and services in one place.",
   search:"Search here..."
  },
 
  fr:{
   welcome:"Le marché de l'Afrique",
-  description:"Connectez acheteurs et vendeurs. Trouvez des produits, voitures, maisons, emplois et services.",
+  description:"Connectez acheteurs et vendeurs. Trouvez des produits, emplois, voitures, biens et services.",
   search:"Rechercher ici..."
  },
 
  sw:{
   welcome:"Soko la Afrika",
-  description:"Unganisha wanunuzi na wauzaji. Tafuta bidhaa, magari, nyumba, kazi na huduma.",
+  description:"Unganisha wanunuzi na wauzaji. Tafuta bidhaa, kazi, magari, mali na huduma sehemu moja.",
   search:"Tafuta hapa..."
  }
 };
 
 function changeLanguage(){
 
- let lang=document.getElementById("language").value;
- let data=languageData[lang];
+ const lang=document.getElementById("language").value;
+ const data=languageData[lang];
 
  document.documentElement.lang=lang;
+
  document.getElementById("welcome").textContent=data.welcome;
  document.getElementById("description").textContent=data.description;
- document.getElementById("search").placeholder=data.search;
+ document.getElementById("searchInput").placeholder=data.search;
 }
 
-// ===============================
-// GUTANGIZA URUBUGA
-// ===============================
+// =================================
+// 16. GUFUNGURA IBICE BY'URUBUGA
+// =================================
 
-document.getElementById("search").addEventListener("keydown",event=>{
- if(event.key==="Enter")searchEverything();
+function openCategory(category){
+
+ if(category==="jobs"){
+  document.getElementById("jobsSection")
+   .scrollIntoView({behavior:"smooth"});
+  return;
+ }
+
+ selectedCategory=category;
+ renderListings();
+
+ document.getElementById("listingsSection")
+  .scrollIntoView({behavior:"smooth"});
+}
+
+// =================================
+// 17. GUHUZA BUTO N'IBIKORWA
+// =================================
+
+document.getElementById("language")
+.addEventListener("change",changeLanguage);
+
+document.getElementById("searchButton")
+.addEventListener("click",()=>{
+ searchEverything();
 });
 
-document.getElementById("aiInput").addEventListener("keydown",event=>{
- if(event.key==="Enter")sendAI();
+document.getElementById("searchInput")
+.addEventListener("keydown",event=>{
+ if(event.key==="Enter"){
+  searchEverything();
+ }
 });
+
+document.querySelectorAll(".category")
+.forEach(button=>{
+ button.addEventListener("click",()=>{
+  openCategory(button.dataset.category);
+ });
+});
+
+document.getElementById("addListingButton")
+.addEventListener("click",addListing);
+
+document.getElementById("addJobButton")
+.addEventListener("click",addJob);
+
+document.getElementById("aiButton")
+.addEventListener("click",toggleAI);
+
+document.getElementById("closeAI")
+.addEventListener("click",toggleAI);
+
+document.getElementById("sendAIButton")
+.addEventListener("click",sendAI);
+
+document.getElementById("ai-input")
+.addEventListener("keydown",event=>{
+ if(event.key==="Enter"){
+  sendAI();
+ }
+});
+
+document.getElementById("goAddProduct")
+.addEventListener("click",()=>{
+ document.getElementById("addProductSection")
+ .scrollIntoView({behavior:"smooth"});
+});
+
+// =================================
+// 18. GUTANGIZA URUBUGA
+// =================================
 
 renderListings();
 renderJobs();
